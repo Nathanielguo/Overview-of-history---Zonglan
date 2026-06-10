@@ -4,7 +4,7 @@
 
 **Zonglian — AI-Powered Global History Explorer**
 
-输入任意年份，AI 实时生成覆盖全球的历史全景报告
+输入任意年份，AI 实时生成覆盖全球的历史全景报告，让你快速了解历史全貌。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![HTML](https://img.shields.io/badge/Built%20with-HTML%2FJS-orange)](https://github.com/)
@@ -19,7 +19,7 @@
 
 ## ✨ 简介
 
-**纵览**是一个单文件 HTML 历史学习工具，由 DeepSeek AI 驱动。无需安装、无需注册、无需服务器——下载文件，配置自己的 API Key，即可探索人类五千年文明史。
+**纵览**是一个单文件 HTML 历史学习工具，由 DeepSeek AI 驱动。无需安装、无需注册、无需服务器——配置自己的 API Key，即可探索人类五千年文明史。
 
 核心理念：**全球视角，不止欧洲**。每次生成明确覆盖东亚、南亚、中东、非洲、美洲等地区，避免单一文明中心叙事。
 
@@ -137,9 +137,8 @@ git clone https://github.com/yourname/zonglian.git
 
 ## 🔒 隐私
 
-- 用户 API Key 仅存储于**本地浏览器 `localStorage`**，不上传至任何服务器
+- 用户 API Key 不会上传至任何服务器
 - 查询请求从浏览器**直接发往 DeepSeek**，不经过本项目任何后端（本项目无后端）
-- 学习笔记存储于**本地 `localStorage`**
 - 本项目不采集任何用户数据，不含任何追踪脚本
 
 ---
