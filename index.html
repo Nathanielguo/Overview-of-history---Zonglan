@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>纵览 · 全球历史智能平台</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Noto+Serif+SC:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#03040d;--bg1:#060918;--bg2:#0a1025;--bg3:#101830;--bg4:#172040;
+  --gold:#c8a84b;--gl:#e8c870;--gd:#8b6e2a;--gg:rgba(200,168,75,.18);
+  --blue:#4a7fd4;--teal:#3ab8c8;--red:#e05252;--green:#52c496;--pur:#9b7fe8;--org:#e07838;
+  --t1:#f0e8d8;--t2:#b8a98e;--t3:#6e6050;--t4:#3a3028;
+  --bd:rgba(255,255,255,.055);--bdg:rgba(200,168,75,.22);
+  --sh:0 4px 32px rgba(0,0,0,.55);--shg:0 0 40px rgba(200,168,75,.12);
+  --r:8px;--rl:14px;--rx:20px;--tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans SC',sans-serif;background:var(--bg0);color:var(--t1);min-height:100vh;overflow-x:hidden;line-height:1.7}
+::selection{background:rgba(200,168,75,.25);color:var(--gl)}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(200,168,75,.2);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:rgba(200,168,75,.4)}
+
+#cv{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:90;height:60px;display:flex;align-items:center;padding:0 24px;gap:0;background:rgba(3,4,13,.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(200,168,75,.1)}
+#nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(200,168,75,.3),transparent)}
+.logo{font-family:'Cinzel',serif;font-size:21px;font-weight:700;background:linear-gradient(135deg,var(--gl),var(--gold),var(--gd));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;cursor:pointer;white-space:nowrap;margin-right:6px}
+.logo-sub{font-size:9.5px;color:var(--t4);letter-spacing:2px;text-transform:uppercase;-webkit-text-fill-color:var(--t4);margin-right:28px;white-space:nowrap}
+.ntabs{display:flex;gap:2px;flex:1;overflow-x:auto}
+.ntab{padding:6px 14px;border-radius:var(--r);font-size:13px;color:var(--t3);cursor:pointer;transition:var(--tr);border:1px solid transparent;white-space:nowrap}
+.ntab:hover{color:var(--t2);background:rgba(255,255,255,.04)}
+.ntab.on{color:var(--gold);background:rgba(200,168,75,.1);border-color:rgba(200,168,75,.2)}
+.nav-r{display:flex;align-items:center;gap:9px;flex-shrink:0;margin-left:auto}
+.nav-srch{background:rgba(255,255,255,.04);border:1px solid var(--bd);border-radius:var(--r);padding:7px 13px;color:var(--t1);font-size:13px;width:148px;outline:none;transition:var(--tr);font-family:'Noto Sans SC',sans-serif}
+.nav-srch:focus{border-color:var(--bdg);width:196px;background:rgba(200,168,75,.04)}
+.nav-srch::placeholder{color:var(--t4)}
+.btn{padding:7px 16px;border-radius:var(--r);font-size:13px;cursor:pointer;transition:var(--tr);font-family:'Noto Sans SC',sans-serif;border:none;display:inline-flex;align-items:center;gap:5px}
+.btng{background:linear-gradient(135deg,var(--gd),var(--gold));color:#080400;font-weight:600}
+.btng:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 4px 16px rgba(200,168,75,.3)}
+.btno{background:transparent;color:var(--t2);border:1px solid var(--bd)}
+.btno:hover{border-color:var(--bdg);color:var(--gold)}
+.btnsm{padding:5px 13px;font-size:12px}
+
+/* VIEWS */
+.vw{position:relative;z-index:1;min-height:100vh;padding-top:60px;display:none}
+.vw.on{display:block}
+#vh{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px 60px;min-height:100vh}
+#vh.on{display:flex}
+#vad{display:none;flex-direction:column;padding-top:60px;height:100vh;overflow:hidden}
+#vad.on{display:flex}
+
+/* HOME */
+.hbadge{display:inline-flex;align-items:center;gap:7px;margin-bottom:32px;background:rgba(200,168,75,.08);border:1px solid rgba(200,168,75,.25);border-radius:99px;padding:6px 18px;font-size:11px;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;animation:fiu .8s ease both}
+.htitle{font-family:'Cinzel',serif;font-size:clamp(38px,5.5vw,68px);font-weight:700;line-height:1.1;letter-spacing:-1px;margin-bottom:16px;animation:fiu .8s .1s ease both}
+.hhl{background:linear-gradient(135deg,var(--gl),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hsub{font-size:16px;color:var(--t2);margin-bottom:48px;max-width:520px;line-height:1.85;font-family:'Noto Serif SC',serif;font-weight:300;animation:fiu .8s .2s ease both}
+.yiwrap{position:relative;margin-bottom:12px;animation:fiu .8s .3s ease both}
+.yi{font-family:'Cinzel',serif;font-size:50px;font-weight:300;width:280px;text-align:center;background:rgba(255,255,255,.025);border:1px solid rgba(200,168,75,.3);border-radius:16px;color:var(--gl);padding:17px 22px;letter-spacing:5px;outline:none;transition:var(--tr)}
+.yi:focus{border-color:var(--gold);box-shadow:0 0 50px rgba(200,168,75,.18),inset 0 0 30px rgba(200,168,75,.04)}
+.yi::placeholder{color:var(--t4);font-size:26px;letter-spacing:2px}
+.eralbl{font-size:12px;color:var(--gold);letter-spacing:.5px;margin-top:9px;min-height:18px;font-family:'Noto Serif SC',serif;transition:var(--tr)}
+.erabtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:32px 0 28px;animation:fiu .8s .4s ease both}
+.erab{padding:7px 17px;border-radius:99px;background:rgba(255,255,255,.033);border:1px solid rgba(255,255,255,.07);color:var(--t3);cursor:pointer;transition:var(--tr);font-size:13px}
+.erab:hover{background:rgba(200,168,75,.1);border-color:var(--bdg);color:var(--gold)}
+.hgo{font-size:15px;padding:14px 42px;border-radius:13px;animation:fiu .8s .5s ease both}
+.featrow{display:flex;gap:16px;margin-top:64px;flex-wrap:wrap;justify-content:center;animation:fiu .8s .6s ease both}
+.featc{background:rgba(255,255,255,.022);border:1px solid var(--bd);border-radius:var(--rl);padding:22px 20px;width:185px;text-align:left;transition:var(--tr)}
+.featc:hover{border-color:var(--bdg);background:rgba(200,168,75,.04);transform:translateY(-3px)}
+.feati{font-size:25px;margin-bottom:11px;display:block}
+.featt{font-size:14px;font-weight:500;color:var(--t1);margin-bottom:5px}
+.featd{font-size:11.5px;color:var(--t4);line-height:1.5}
+
+/* PANORAMA */
+#vp .inner{max-width:1440px;margin:0 auto;padding:0 24px 60px}
+.ph{text-align:center;padding:32px 24px 0;max-width:1440px;margin:0 auto}
+.phera{display:inline-flex;align-items:center;gap:8px;background:rgba(200,168,75,.1);border:1px solid rgba(200,168,75,.28);border-radius:99px;padding:7px 20px;font-size:13px;color:var(--gold);margin-bottom:12px;letter-spacing:.5px}
+.phyr{font-family:'Cinzel',serif;font-size:clamp(78px,12vw,124px);font-weight:900;background:linear-gradient(180deg,var(--gl) 0%,var(--gold) 45%,rgba(200,168,75,.22) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;letter-spacing:-3px;display:block}
+.phctx{max-width:740px;margin:18px auto 0;font-size:15px;line-height:2;color:var(--t2);font-family:'Noto Serif SC',serif;font-weight:300}
+.phstats{display:flex;gap:30px;justify-content:center;margin:24px 0 0;flex-wrap:wrap}
+.phsn{font-family:'Cinzel',serif;font-size:32px;font-weight:700;background:linear-gradient(135deg,var(--gl),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.phsl{font-size:11px;color:var(--t4);margin-top:4px;letter-spacing:.5px}
+.seclbl{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.seclbl::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--bdg),transparent)}
+
+/* WORLD GLANCE */
+.wg{display:grid;grid-template-columns:repeat(6,1fr);gap:11px;margin-bottom:32px}
+.rgc{background:rgba(255,255,255,.024);border:1px solid var(--bd);border-radius:var(--rl);padding:15px;cursor:pointer;transition:var(--tr);position:relative;overflow:hidden}
+.rgc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--rc,var(--gold));opacity:.75}
+.rgc:hover{border-color:var(--rc,var(--bdg));background:rgba(255,255,255,.05);transform:translateY(-2px)}
+.rgnm{font-size:12.5px;font-weight:600;color:var(--t1);margin-bottom:6px}
+.rgtxt{font-size:11px;color:var(--t4);line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+
+/* DIM GRID */
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dc{background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:var(--rl);overflow:hidden;transition:var(--tr)}
+.dc:hover{border-color:rgba(200,168,75,.2);box-shadow:var(--shg);transform:translateY(-2px)}
+.dchd{padding:17px 18px 13px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:13px;cursor:pointer;background:rgba(255,255,255,.015)}
+.dcico{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border:1px solid}
+.dct{font-size:14.5px;font-weight:600;color:var(--t1);margin-bottom:2px}
+.dcsub{font-size:11.5px;color:var(--t4)}
+.dcbd{padding:12px 16px}
+.di{padding:9px 10px;border-radius:var(--r);cursor:pointer;transition:var(--tr);border-bottom:1px solid rgba(255,255,255,.04);margin:0 -10px}
+.di:hover{background:rgba(255,255,255,.04)}
+.di:last-child,.di.last{border-bottom:none}
+.dit{font-size:13px;font-weight:500;color:var(--t1);margin-bottom:3px;line-height:1.35}
+.disub{font-size:11px;color:var(--t4);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.dirgn{font-size:10px;color:var(--t4);background:rgba(255,255,255,.05);padding:2px 6px;border-radius:4px}
+.dimr{margin-top:11px;width:100%;padding:7px;background:transparent;border:1px solid var(--bd);border-radius:var(--r);color:var(--gold);font-size:12px;cursor:pointer;transition:var(--tr);font-family:'Noto Sans SC',sans-serif}
+.dimr:hover{background:rgba(200,168,75,.08);border-color:var(--bdg)}
+
+/* FIGURES */
+#vfg .inner{max-width:1200px;margin:0 auto;padding:24px 24px 60px}
+.fgsrch{display:flex;gap:11px;max-width:560px;margin:0 auto 40px}
+.fgsrch input{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--bd);border-radius:13px;padding:13px 18px;color:var(--t1);font-size:15px;font-family:'Noto Sans SC',sans-serif;outline:none;transition:var(--tr)}
+.fgsrch input:focus{border-color:var(--bdg);background:rgba(200,168,75,.04)}
+.fgsrch input::placeholder{color:var(--t4)}
+.fggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.fgc{background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:var(--rl);padding:20px;cursor:pointer;transition:var(--tr)}
+.fgc:hover{border-color:rgba(200,168,75,.25);background:rgba(200,168,75,.04);transform:translateY(-2px)}
+.fgav{width:48px;height:48px;border-radius:12px;background:rgba(200,168,75,.12);border:1px solid rgba(200,168,75,.25);display:flex;align-items:center;justify-content:center;font-size:23px;margin-bottom:13px}
+.fgnm{font-size:15.5px;font-weight:600;color:var(--t1);margin-bottom:3px}
+.fgalt{font-size:11px;color:var(--t4);margin-bottom:8px}
+.fgrole{font-size:12.5px;color:var(--gold);margin-bottom:5px}
+.fgyr{font-size:11.5px;color:var(--t4);margin-bottom:11px}
+.fgprev{font-size:12px;color:var(--t3);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* TIMELINE */
+#vtl .inner{padding:24px 24px 20px;max-width:1440px;margin:0 auto}
+.tlscroll{overflow-x:auto;padding:0 0 60px}
+.tlwrap{min-width:1600px;position:relative;padding:20px 60px}
+.tlaxis{height:2px;background:linear-gradient(90deg,transparent,rgba(200,168,75,.35),var(--gold),rgba(200,168,75,.35),transparent);position:relative;margin:180px 0}
+.tlnode{position:absolute;top:-5px;transform:translateX(-50%);cursor:pointer;z-index:5}
+.tldot{width:12px;height:12px;border-radius:50%;margin:0 auto;transition:all .25s}
+.tlnode:hover .tldot{width:18px;height:18px;margin-top:-3px}
+.tllbl{position:absolute;transform:translateX(-50%);text-align:center;pointer-events:none;width:88px}
+.tlyr{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;white-space:nowrap;font-family:'JetBrains Mono',monospace;display:inline-block;margin-bottom:3px}
+.tlev{font-size:10px;color:var(--t4);line-height:1.3}
+
+/* ADVISOR */
+.adtop{flex-shrink:0;padding:24px 24px 0;max-width:880px;margin:0 auto;width:100%;text-align:center}
+.admsgs{flex:1;overflow-y:auto;padding:14px 24px 16px;max-width:880px;margin:0 auto;width:100%}
+.cm{display:flex;gap:12px;animation:fiu .35s ease;margin-bottom:16px}
+.cmav{width:34px;height:34px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:15px}
+.cmav.ai{background:rgba(200,168,75,.12);border:1px solid rgba(200,168,75,.28)}
+.cmav.usr{background:rgba(74,127,212,.12);border:1px solid rgba(74,127,212,.28)}
+.cmbody{flex:1;background:rgba(255,255,255,.03);border:1px solid var(--bd);border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.85;color:var(--t1)}
+.cmbody.usr{background:rgba(74,127,212,.07);border-color:rgba(74,127,212,.15)}
+.adsugg{display:flex;gap:7px;flex-wrap:wrap;padding:0 24px 10px;max-width:880px;margin:0 auto;width:100%}
+.suggb{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.033);border:1px solid var(--bd);font-size:12px;color:var(--t3);cursor:pointer;transition:var(--tr)}
+.suggb:hover{border-color:var(--bdg);color:var(--gold);background:rgba(200,168,75,.06)}
+.adinpwrap{flex-shrink:0;padding:0 24px 20px;max-width:880px;margin:0 auto;width:100%}
+.adinprow{display:flex;gap:9px;background:rgba(10,16,37,.96);border:1px solid rgba(200,168,75,.22);border-radius:15px;padding:7px 7px 7px 16px;backdrop-filter:blur(20px)}
+.adinp{flex:1;background:transparent;border:none;color:var(--t1);font-size:14px;font-family:'Noto Sans SC',sans-serif;outline:none;resize:none;min-height:42px;max-height:108px;line-height:1.6;padding:5px 0}
+.adinp::placeholder{color:var(--t4)}
+.adsend{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--gd),var(--gold));border:none;color:#080400;font-size:18px;cursor:pointer;transition:var(--tr);flex-shrink:0;display:flex;align-items:center;justify-content:center;align-self:flex-end}
+.adsend:hover{filter:brightness(1.12)}
+
+/* NOTES */
+#vnt .inner{max-width:1200px;margin:0 auto;padding:24px 24px 60px}
+.nthd{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.ntgrid{columns:3;gap:14px}
+/* WORLD MAP */
+#vmp .inner{max-width:1440px;margin:0 auto;padding:24px 24px 60px}
+.mp-wrap{display:flex;gap:16px;align-items:flex-start}
+.mp-svg-wrap{flex:1;min-width:0;background:rgba(3,6,18,.9);border:1px solid var(--bdg);border-radius:var(--rl);overflow:hidden;position:relative}
+.mp-svg-wrap svg{width:100%;display:block}
+.mp-side{width:280px;flex-shrink:0;background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:var(--rl);padding:20px;min-height:400px}
+.mp-side-ph{color:var(--t4);text-align:center;padding:60px 16px;font-size:13px}
+.mp-side-nm{font-family:'Cinzel',serif;font-size:17px;font-weight:700;color:var(--t1);margin-bottom:5px}
+.mp-side-era{font-size:12px;color:var(--gold);margin-bottom:14px}
+.mp-side-txt{font-size:13px;color:var(--t2);line-height:1.75;font-family:'Noto Serif SC',serif;font-weight:300}
+.mp-side-acts{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.mpreg{cursor:pointer;transition:all .2s;stroke:rgba(200,168,75,.25);stroke-width:.8;fill-opacity:.75}
+.mpreg:hover{fill-opacity:1;stroke:rgba(200,168,75,.7);stroke-width:1.5;filter:drop-shadow(0 0 8px currentColor)}
+.mpreg.active{stroke:var(--gold);stroke-width:2;fill-opacity:1}
+.mplab{font-size:9px;font-weight:700;fill:rgba(255,255,255,.55);text-anchor:middle;pointer-events:none;font-family:'Noto Sans SC',sans-serif;letter-spacing:.5px}
+.mplab.active{fill:var(--gold)}
+.mpgrat{stroke:rgba(255,255,255,.05);stroke-width:.5;fill:none}
+.mpyr-wrap{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.mpyr-inp{background:rgba(255,255,255,.04);border:1px solid var(--bd);border-radius:8px;padding:8px 14px;color:var(--gl);font-size:15px;font-family:'Cinzel',serif;letter-spacing:2px;width:120px;outline:none;text-align:center;transition:var(--tr)}
+.mpyr-inp:focus{border-color:var(--bdg)}
+.mp-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--bd)}
+.mp-leg-item{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--t4)}
+.mp-leg-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+.nc{background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:var(--rl);padding:18px;margin-bottom:14px;break-inside:avoid;transition:var(--tr);position:relative}
+.nc:hover{border-color:rgba(200,168,75,.2)}
+.ncdate{font-size:10.5px;color:var(--t4);margin-bottom:7px;font-family:'JetBrains Mono',monospace}
+.nct{font-size:14.5px;font-weight:600;color:var(--t1);margin-bottom:7px;line-height:1.3}
+.nctxt{font-size:12.5px;color:var(--t2);line-height:1.7}
+.ncdel{position:absolute;top:11px;right:11px;width:24px;height:24px;border-radius:6px;background:transparent;border:1px solid transparent;color:var(--t4);cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:var(--tr);opacity:0;font-family:inherit}
+.nc:hover .ncdel{opacity:1}
+.ncdel:hover{background:rgba(224,82,82,.15);border-color:rgba(224,82,82,.35);color:var(--red)}
+
+/* MODALS */
+.movl{position:fixed;inset:0;background:rgba(3,4,13,.88);backdrop-filter:blur(12px);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:76px 20px 36px;overflow-y:auto}
+.movl.on{display:flex}
+.mbox{background:var(--bg2);border:1px solid rgba(200,168,75,.22);border-radius:var(--rx);width:100%;max-width:760px;padding:34px;position:relative;animation:fiu .4s ease;margin-bottom:24px}
+.mcls{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid var(--bd);color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:var(--tr);font-family:inherit}
+.mcls:hover{background:rgba(255,255,255,.1);color:var(--t1)}
+.mtag{display:inline-block;padding:4px 12px;border-radius:6px;font-size:11.5px;font-weight:600;margin-bottom:13px}
+.mtit{font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--t1);line-height:1.25;margin-bottom:9px}
+.msub{font-size:13px;color:var(--t4);margin-bottom:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msep{height:1px;background:var(--bd);margin:20px 0}
+.msec{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.mtxt{font-size:14px;line-height:1.95;color:var(--t2);font-family:'Noto Serif SC',serif;font-weight:300}
+.mchips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.044);border:1px solid var(--bd);font-size:11.5px;color:var(--t4)}
+.figchip{padding:5px 13px;border-radius:7px;background:rgba(200,168,75,.07);border:1px solid rgba(200,168,75,.2);font-size:12.5px;color:var(--gold);cursor:pointer;transition:var(--tr);font-family:'Noto Sans SC',sans-serif}
+.figchip:hover{background:rgba(200,168,75,.15)}
+.tlchip{display:flex;gap:12px;margin-bottom:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.tlchip:last-child{border-bottom:none}
+.tlyrb{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);min-width:58px;flex-shrink:0;padding-top:1px}
+.mspin{width:36px;height:36px;border:2px solid rgba(200,168,75,.2);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 13px}
+.mload{text-align:center;padding:54px;color:var(--t4)}
+
+/* API modal */
+#apim{position:fixed;inset:0;background:rgba(3,4,13,.92);backdrop-filter:blur(14px);z-index:300;display:none;align-items:center;justify-content:center}
+#apim.on{display:flex}
+.apibox{background:var(--bg2);border:1px solid var(--bdg);border-radius:var(--rx);padding:42px;max-width:470px;width:100%;animation:fiu .4s ease;margin:0 20px}
+.apibox h2{font-family:'Cinzel',serif;font-size:20px;font-weight:700;color:var(--t1);margin-bottom:7px}
+.apibox p{font-size:13px;color:var(--t4);margin-bottom:20px;line-height:1.65}
+.apiinp{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--bd);border-radius:9px;padding:11px 15px;color:var(--t1);font-size:13px;font-family:'JetBrains Mono',monospace;outline:none;transition:var(--tr);margin-bottom:9px}
+.apiinp:focus{border-color:var(--bdg)}
+.apiinp::placeholder{color:var(--t4)}
+.apilnk{font-size:11.5px;color:var(--t4);margin-bottom:20px}
+.apilnk a{color:var(--gold);text-decoration:none}
+.apiacts{display:flex;gap:9px;justify-content:flex-end}
+
+/* Skeletons */
+.sk{background:linear-gradient(90deg,var(--bg2) 0%,var(--bg3) 50%,var(--bg2) 100%);background-size:400% 100%;animation:shimmer 1.7s ease-in-out infinite;border-radius:6px}
+.skl{height:13px;margin-bottom:8px}
+.sks{height:10px;margin-bottom:6px}
+
+.pghd{margin-bottom:30px}
+.pghd h1{font-family:'Cinzel',serif;font-size:28px;font-weight:700;color:var(--t1);margin-bottom:5px}
+.pghd p{font-size:14.5px;color:var(--t4)}
+
+#sb{position:fixed;bottom:0;left:0;right:0;height:25px;background:rgba(3,4,13,.9);border-top:1px solid rgba(255,255,255,.04);display:flex;align-items:center;padding:0 16px;gap:10px;z-index:50;font-size:10.5px;color:var(--t4);letter-spacing:.3px}
+.sbdot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 7px rgba(82,196,150,.6);transition:var(--tr);flex-shrink:0}
+
+/* Animations */
+@keyframes fiu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes glw{0%,100%{box-shadow:0 0 7px rgba(82,196,150,.6)}50%{box-shadow:0 0 14px rgba(82,196,150,.9)}}
+
+.stag>*{animation:fiu .5s ease both}
+.stag>*:nth-child(1){animation-delay:.04s}.stag>*:nth-child(2){animation-delay:.08s}
+.stag>*:nth-child(3){animation-delay:.12s}.stag>*:nth-child(4){animation-delay:.16s}
+.stag>*:nth-child(5){animation-delay:.20s}.stag>*:nth-child(6){animation-delay:.24s}
+.stag>*:nth-child(7){animation-delay:.28s}.stag>*:nth-child(8){animation-delay:.32s}
+.stag>*:nth-child(9){animation-delay:.36s}
+
+.curblink{display:inline-block;width:2px;height:1em;background:var(--gold);vertical-align:text-bottom;animation:pulse .75s ease infinite}
+
+@media(max-width:1100px){.dg{grid-template-columns:repeat(2,1fr)}.wg{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){.dg{grid-template-columns:1fr}.wg{grid-template-columns:repeat(2,1fr)}.phyr{font-size:76px}.ntgrid{columns:1}.nav-srch{display:none}}
+</style>
+</head>
+<body>
+
+<canvas id="cv"></canvas>
+
+<!-- NAV -->
+<div id="nav">
+  <div style="display:flex;align-items:center">
+    <span class="logo" onclick="showV('h')">纵览</span>
+    <span class="logo-sub">全球历史智能平台</span>
+  </div>
+  <div class="ntabs">
+    <div class="ntab on" data-v="h" onclick="showV('h')">首页</div>
+    <div class="ntab" data-v="p" onclick="showV('p')">年代全景</div>
+    <div class="ntab" data-v="fg" onclick="showV('fg')">历史人物</div>
+    <div class="ntab" data-v="tl" onclick="showV('tl')">时间长河</div>
+    <div class="ntab" data-v="ad" onclick="showV('ad')">AI 顾问</div>
+    <div class="ntab" data-v="mp" onclick="showV('mp')">世界地图</div>
+    <div class="ntab" data-v="nt" onclick="showV('nt')">学习档案</div>
+  </div>
+  <div class="nav-r">
+    <input class="nav-srch" type="text" placeholder="探索历史..." id="navsrch" onkeydown="if(event.key==='Enter')navSrch()">
+    <button class="btn btno btnsm" onclick="openApi()">🔑 API 密钥</button>
+  </div>
+</div>
+
+<!-- API MODAL -->
+<div id="apim">
+  <div class="apibox">
+    <h2>配置 DeepSeek API</h2>
+    <p>请输入您的 DeepSeek API Key。密钥仅保存在本地浏览器 localStorage，不会上传至任何服务器。</p>
+    <input class="apiinp" type="password" id="apiinp" placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxx">
+    <div class="apilnk">获取 API Key：<a href="https://platform.deepseek.com" target="_blank">platform.deepseek.com</a></div>
+    <div class="apiacts">
+      <button class="btn btno btnsm" onclick="closeApi()">取消</button>
+      <button class="btn btng btnsm" onclick="saveApi()">保存密钥</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div id="detm" class="movl" onclick="if(event.target===this)closeM()">
+  <div class="mbox">
+    <button class="mcls" onclick="closeM()">✕</button>
+    <div id="detc"><div class="mload"><div class="mspin"></div><div>加载中...</div></div></div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div id="vh" class="vw on">
+  <div class="hbadge">✦ AI 驱动 · 全球通史 · 九维度全景</div>
+  <h1 class="htitle">探索<span class="hhl">历史</span>的<br>每一个瞬间</h1>
+  <p class="hsub">输入任意年份，纵览全球的政治格局、战争冲突、文化艺术、科技发明与社会生活，让历史栩栩如生</p>
+  <div class="yiwrap">
+    <input class="yi" type="text" id="yi" placeholder="年份" maxlength="6" oninput="updEra(this.value)" onkeydown="if(event.key==='Enter')explore()">
+    <div class="eralbl" id="eralbl">← 输入任意年份，如 1453、-500（公元前500年）</div>
+  </div>
+  <div class="erabtns">
+    <div class="erab" onclick="setY(-3000)">远古文明 3000 BC</div>
+    <div class="erab" onclick="setY(-500)">古典时代 500 BC</div>
+    <div class="erab" onclick="setY(618)">唐朝盛世 618</div>
+    <div class="erab" onclick="setY(1206)">蒙古崛起 1206</div>
+    <div class="erab" onclick="setY(1453)">东罗马灭亡 1453</div>
+    <div class="erab" onclick="setY(1492)">大航海时代 1492</div>
+    <div class="erab" onclick="setY(1789)">法国大革命 1789</div>
+    <div class="erab" onclick="setY(1914)">一战爆发 1914</div>
+    <div class="erab" onclick="setY(1969)">人类登月 1969</div>
+  </div>
+  <button class="btn btng hgo" onclick="explore()">开始探索 →</button>
+  <div class="featrow">
+    <div class="featc"><span class="feati">🌍</span><div class="featt">九维度全景</div><div class="featd">政治/战争/科技/文化/宗教/经济/社会，全方位还原历史现场</div></div>
+    <div class="featc"><span class="feati">🗺️</span><div class="featt">全球地区视角</div><div class="featd">东亚、欧洲、中东、非洲、美洲，世界各角落同步呈现</div></div>
+    <div class="featc"><span class="feati">👑</span><div class="featt">人物志详传</div><div class="featd">历史人物生平成就与遗产，AI生成立体人物图鉴</div></div>
+    <div class="featc"><span class="feati">🤖</span><div class="featt">AI 历史顾问</div><div class="featd">自由探讨任何历史问题，深度互动学习体验</div></div>
+    <div class="featc"><span class="feati">📜</span><div class="featt">时间长河</div><div class="featd">人类文明五千年可视化时间轴，点击探索关键节点</div></div>
+  </div>
+</div>
+
+<!-- PANORAMA -->
+<div id="vp" class="vw">
+  <div class="ph">
+    <div class="phera" id="phera">✦ 加载中...</div>
+    <span class="phyr" id="phyr">—</span>
+    <div class="phctx" id="phctx"><div class="sk skl" style="width:88%;margin:0 auto 8px"></div><div class="sk skl" style="width:76%;margin:0 auto 8px"></div><div class="sk skl" style="width:84%;margin:0 auto 8px"></div><div class="sk sks" style="width:68%;margin:0 auto"></div></div>
+    <div class="phstats" id="phstats"></div>
+  </div>
+  <div class="inner">
+    <div class="seclbl" style="margin-top:34px">世界一览</div>
+    <div class="wg stag" id="wg">
+      <div class="rgc"><div class="sk skl" style="width:50%;margin-bottom:8px"></div><div class="sk sks"></div><div class="sk sks" style="width:75%"></div></div>
+      <div class="rgc"><div class="sk skl" style="width:50%;margin-bottom:8px"></div><div class="sk sks"></div><div class="sk sks" style="width:75%"></div></div>
+      <div class="rgc"><div class="sk skl" style="width:50%;margin-bottom:8px"></div><div class="sk sks"></div><div class="sk sks" style="width:75%"></div></div>
+      <div class="rgc"><div class="sk skl" style="width:50%;margin-bottom:8px"></div><div class="sk sks"></div><div class="sk sks" style="width:75%"></div></div>
+      <div class="rgc"><div class="sk skl" style="width:50%;margin-bottom:8px"></div><div class="sk sks"></div><div class="sk sks" style="width:75%"></div></div>
+      <div class="rgc"><div class="sk skl" style="width:50%;margin-bottom:8px"></div><div class="sk sks"></div><div class="sk sks" style="width:75%"></div></div>
+    </div>
+    <div class="seclbl" style="margin-top:6px">历史九维度</div>
+    <div class="dg stag" id="dg">
+      <div class="dc"><div class="dchd"><div class="sk" style="width:42px;height:42px;border-radius:10px;flex-shrink:0"></div><div style="flex:1"><div class="sk skl" style="width:55%;margin-bottom:6px"></div><div class="sk sks" style="width:38%"></div></div></div><div class="dcbd"><div class="sk skl" style="margin-bottom:6px"></div><div class="sk sks" style="width:60%;margin-bottom:12px"></div><div class="sk skl" style="margin-bottom:6px"></div><div class="sk sks" style="width:70%"></div></div></div>
+      <div class="dc"><div class="dchd"><div class="sk" style="width:42px;height:42px;border-radius:10px;flex-shrink:0"></div><div style="flex:1"><div class="sk skl" style="width:55%;margin-bottom:6px"></div><div class="sk sks" style="width:38%"></div></div></div><div class="dcbd"><div class="sk skl" style="margin-bottom:6px"></div><div class="sk sks" style="width:60%;margin-bottom:12px"></div><div class="sk skl" style="margin-bottom:6px"></div><div class="sk sks" style="width:70%"></div></div></div>
+      <div class="dc"><div class="dchd"><div class="sk" style="width:42px;height:42px;border-radius:10px;flex-shrink:0"></div><div style="flex:1"><div class="sk skl" style="width:55%;margin-bottom:6px"></div><div class="sk sks" style="width:38%"></div></div></div><div class="dcbd"><div class="sk skl" style="margin-bottom:6px"></div><div class="sk sks" style="width:60%;margin-bottom:12px"></div><div class="sk skl" style="margin-bottom:6px"></div><div class="sk sks" style="width:70%"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FIGURES -->
+<div id="vfg" class="vw">
+  <div class="inner">
+    <div class="pghd"><h1>历史人物图鉴</h1><p>探索改变历史进程的伟大人物，AI 生成深度传记</p></div>
+    <div class="fgsrch">
+      <input type="text" id="fginp" placeholder="搜索历史人物，如：武则天、拿破仑、伽利略..." onkeydown="if(event.key==='Enter')srchFig()">
+      <button class="btn btng btnsm" onclick="srchFig()">查询传记</button>
+    </div>
+    <div class="fggrid stag" id="fggrid"></div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div id="vtl" class="vw">
+  <div class="inner"><div class="pghd"><h1>时间长河</h1><p>人类文明五千年可视化时间轴 · 点击节点跳转探索</p></div></div>
+  <div class="tlscroll"><div class="tlwrap" id="tlwrap"></div></div>
+  <div style="text-align:center;padding:0 24px 70px;color:var(--t4);font-size:13px">点击任意节点可跳转至该年份的全景视图 · 横向滚动查看完整时间轴</div>
+</div>
+
+<!-- ADVISOR -->
+<div id="vad" class="vw">
+  <div class="adtop"><div class="pghd" style="margin-bottom:10px"><h1>AI 历史顾问</h1><p>向历史学家级 AI 提出任何关于历史的问题</p></div></div>
+  <div class="adsugg" id="adsugg">
+    <div class="suggb" onclick="askAd('用最生动的方式解释文艺复兴是什么？它为何如此重要？')">文艺复兴是什么？</div>
+    <div class="suggb" onclick="askAd('为什么罗马帝国会衰落？请从政治、经济、军事和文化多维度分析')">罗马帝国为何衰落？</div>
+    <div class="suggb" onclick="askAd('比较蒙古帝国和大英帝国在历史上的异同，谁的历史影响更深远？')">蒙古 vs 大英帝国</div>
+    <div class="suggb" onclick="askAd('黑死病如何永远改变了中世纪欧洲的社会结构？')">黑死病的深远影响</div>
+    <div class="suggb" onclick="askAd('工业革命为何首先发生在英国而非其他国家？')">工业革命的起源</div>
+    <div class="suggb" onclick="askAd('简单介绍一下丝绸之路的历史，它如何连接东西方文明？')">丝绸之路简史</div>
+  </div>
+  <div class="admsgs" id="admsgs">
+    <div class="cm">
+      <div class="cmav ai">🏛️</div>
+      <div class="cmbody">你好！我是你的 AI 历史顾问，由 DeepSeek 驱动，精通全球各地区通史。<br><br>
+      无论是帝国兴衰、文明碰撞、思想演变，还是普通人的日常生活——请向我提出任何历史问题，我将提供深入有温度的解答。<br><br>
+      <span style="color:var(--t4);font-size:12.5px">💡 首次使用请先在右上角配置您的 DeepSeek API Key</span></div>
+    </div>
+  </div>
+  <div class="adinpwrap">
+    <div class="adinprow">
+      <textarea class="adinp" id="adinp" placeholder="提出任何历史问题..." rows="1"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"
+        oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,108)+'px'"></textarea>
+      <button class="adsend" onclick="sendChat()">↑</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- WORLD MAP VIEW -->
+<div id="vmp" class="vw">
+  <div class="inner">
+    <div class="pghd"><h1>世界地图</h1><p>点击地区查看历史概况 · 结合年代全景探索各地文明</p></div>
+    <div class="mpyr-wrap">
+      <input class="mpyr-inp" type="text" id="mpyr" placeholder="年份" maxlength="6"
+        onkeydown="if(event.key==='Enter')mpExplore()">
+      <button class="btn btng btnsm" onclick="mpExplore()">探索此年份 →</button>
+      <span id="mp-yr-lbl" style="font-size:12px;color:var(--gold);margin-left:4px"></span>
+    </div>
+    <div class="mp-wrap">
+      <div class="mp-svg-wrap">
+        <svg id="mp-svg" viewBox="0 0 960 490" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ocean -->
+          <defs>
+            <radialGradient id="oceanGrad" cx="50%" cy="50%" r="70%">
+              <stop offset="0%" stop-color="#050c20"/>
+              <stop offset="100%" stop-color="#020810"/>
+            </radialGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <rect width="960" height="490" fill="url(#oceanGrad)"/>
+          <!-- Graticule -->
+          <g class="mpgrat">
+            <line x1="0" y1="98" x2="960" y2="98"/><line x1="0" y1="196" x2="960" y2="196"/>
+            <line x1="0" y1="294" x2="960" y2="294"/><line x1="0" y1="392" x2="960" y2="392"/>
+            <line x1="160" y1="0" x2="160" y2="490"/><line x1="320" y1="0" x2="320" y2="490"/>
+            <line x1="480" y1="0" x2="480" y2="490"/><line x1="640" y1="0" x2="640" y2="490"/>
+            <line x1="800" y1="0" x2="800" y2="490"/>
+          </g>
+          <!-- Equator highlight -->
+          <line x1="0" y1="245" x2="960" y2="245" stroke="rgba(200,168,75,.12)" stroke-width="1"/>
+          <!-- Tropic lines -->
+          <line x1="0" y1="197" x2="960" y2="197" stroke="rgba(200,168,75,.06)" stroke-width=".8" stroke-dasharray="4,6"/>
+          <line x1="0" y1="293" x2="960" y2="293" stroke="rgba(200,168,75,.06)" stroke-width=".8" stroke-dasharray="4,6"/>
+
+          <!-- ══ REGIONS ══ (approximate equirectangular, viewBox 960x490) -->
+          <!-- Russia / Siberia (vast but thin) -->
+          <path class="mpreg" data-rid="russia" fill="#303860"
+            d="M 490,20 L 640,16 L 780,18 L 860,22 L 880,40 L 860,52 L 795,48 L 720,52 L 640,55 L 570,50 L 510,55 L 495,45 Z"/>
+          <text class="mplab" x="690" y="40">西伯利亚/俄罗斯</text>
+
+          <!-- North America -->
+          <path class="mpreg" data-rid="northAmerica" fill="#2a4a30"
+            d="M 42,45 L 165,30 L 280,38 L 340,68 L 352,105 L 338,138 L 308,170 L 285,198 L 262,228 L 235,240 L 195,242 L 160,230 L 128,210 L 95,185 L 62,155 L 40,118 Z"/>
+          <text class="mplab" x="198" y="138">北美洲</text>
+
+          <!-- Central America / Caribbean -->
+          <path class="mpreg" data-rid="centralAmerica" fill="#2a5030"
+            d="M 210,242 L 260,228 L 272,248 L 262,272 L 238,282 L 212,275 Z"/>
+          <text class="mplab" x="240" y="262">中美</text>
+
+          <!-- South America -->
+          <path class="mpreg" data-rid="southAmerica" fill="#245030"
+            d="M 212,278 L 268,272 L 308,270 L 352,278 L 382,305 L 390,345 L 378,388 L 352,428 L 315,462 L 272,468 L 240,450 L 218,415 L 202,370 L 195,325 L 200,295 Z"/>
+          <text class="mplab" x="292" y="378">南美洲</text>
+
+          <!-- Western Europe -->
+          <path class="mpreg" data-rid="westernEurope" fill="#2a3060"
+            d="M 415,48 L 480,42 L 512,58 L 515,88 L 508,115 L 498,140 L 480,162 L 458,168 L 440,155 L 428,130 L 418,105 L 412,78 Z"/>
+          <text class="mplab" x="462" y="108">西欧</text>
+
+          <!-- Eastern Europe -->
+          <path class="mpreg" data-rid="easternEurope" fill="#283562"
+            d="M 480,42 L 570,38 L 598,58 L 600,90 L 585,118 L 562,135 L 540,140 L 515,128 L 508,115 L 515,88 L 512,58 Z"/>
+          <text class="mplab" x="543" y="90">东欧</text>
+
+          <!-- Middle East / West Asia -->
+          <path class="mpreg" data-rid="middleEast" fill="#603820"
+            d="M 505,148 L 562,138 L 612,138 L 645,152 L 648,182 L 638,215 L 615,238 L 582,248 L 548,240 L 520,225 L 505,205 L 498,178 Z"/>
+          <text class="mplab" x="572" y="195">中东/西亚</text>
+
+          <!-- North Africa -->
+          <path class="mpreg" data-rid="northAfrica" fill="#604020"
+            d="M 418,162 L 505,155 L 600,160 L 650,162 L 658,198 L 645,232 L 608,248 L 555,262 L 502,265 L 458,258 L 428,242 L 408,215 L 408,188 Z"/>
+          <text class="mplab" x="532" y="218">北非</text>
+
+          <!-- Sub-Saharan Africa -->
+          <path class="mpreg" data-rid="subSaharan" fill="#4a2818"
+            d="M 428,242 L 502,262 L 560,262 L 612,262 L 645,278 L 655,318 L 642,365 L 615,408 L 572,438 L 528,452 L 488,452 L 452,432 L 428,395 L 415,348 L 408,298 Z"/>
+          <text class="mplab" x="528" y="368">撒哈拉以南非洲</text>
+
+          <!-- Central Asia / Steppe -->
+          <path class="mpreg" data-rid="centralAsia" fill="#504820"
+            d="M 570,50 L 648,46 L 730,50 L 775,60 L 780,82 L 758,108 L 725,128 L 698,142 L 665,148 L 630,148 L 598,142 L 572,130 L 562,108 L 565,78 Z"/>
+          <text class="mplab" x="672" y="98">中亚/草原</text>
+
+          <!-- South Asia -->
+          <path class="mpreg" data-rid="southAsia" fill="#5a3820"
+            d="M 632,148 L 698,142 L 748,148 L 775,162 L 778,195 L 762,228 L 738,258 L 712,278 L 682,285 L 652,275 L 625,252 L 608,222 L 605,188 L 612,162 Z"/>
+          <text class="mplab" x="690" y="218">南亚</text>
+
+          <!-- East Asia -->
+          <path class="mpreg" data-rid="eastAsia" fill="#5a4218"
+            d="M 730,50 L 812,45 L 855,52 L 872,75 L 870,108 L 852,138 L 828,162 L 805,175 L 778,178 L 755,168 L 738,148 L 730,122 L 725,95 L 728,68 Z"/>
+          <text class="mplab" x="795" y="115">东亚</text>
+
+          <!-- Southeast Asia -->
+          <path class="mpreg" data-rid="southeastAsia" fill="#284840"
+            d="M 755,168 L 805,175 L 840,192 L 852,218 L 845,248 L 820,258 L 790,262 L 760,252 L 742,228 L 738,205 L 742,182 Z"/>
+          <text class="mplab" x="795" y="220">东南亚</text>
+
+          <!-- Oceania -->
+          <path class="mpreg" data-rid="oceania" fill="#184845"
+            d="M 792,308 L 852,292 L 905,308 L 935,342 L 928,382 L 900,402 L 860,408 L 820,395 L 795,365 L 785,335 Z"/>
+          <text class="mplab" x="858" y="355">大洋洲</text>
+
+          <!-- Lat/lon labels -->
+          <text x="6" y="200" fill="rgba(200,168,75,.3)" font-size="8" font-family="JetBrains Mono">30°N</text>
+          <text x="6" y="248" fill="rgba(200,168,75,.3)" font-size="8" font-family="JetBrains Mono">0°</text>
+          <text x="6" y="296" fill="rgba(200,168,75,.3)" font-size="8" font-family="JetBrains Mono">30°S</text>
+        </svg>
+        <!-- Tooltip -->
+        <div id="mp-tip" style="position:absolute;display:none;background:rgba(10,16,37,.95);border:1px solid var(--bdg);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--t1);pointer-events:none;z-index:10;white-space:nowrap;backdrop-filter:blur(8px)"></div>
+      </div>
+      <!-- Side panel -->
+      <div class="mp-side" id="mp-side">
+        <div class="mp-side-ph">← 点击地图上任意地区<br>查看历史概况</div>
+      </div>
+    </div>
+    <!-- Legend -->
+    <div class="mp-legend" id="mp-legend">
+      <div class="mp-leg-item"><div class="mp-leg-dot" style="background:#2a4a30"></div>美洲</div>
+      <div class="mp-leg-item"><div class="mp-leg-dot" style="background:#2a3060"></div>欧洲</div>
+      <div class="mp-leg-item"><div class="mp-leg-dot" style="background:#603820"></div>中东/北非</div>
+      <div class="mp-leg-item"><div class="mp-leg-dot" style="background:#504820"></div>中亚/东亚</div>
+      <div class="mp-leg-item"><div class="mp-leg-dot" style="background:#4a2818"></div>非洲</div>
+      <div class="mp-leg-item"><div class="mp-leg-dot" style="background:#184845"></div>大洋洲</div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTES -->
+<div id="vnt" class="vw">
+  <div class="inner">
+    <div class="nthd">
+      <div class="pghd" style="margin-bottom:0"><h1>学习档案</h1><p>保存你的历史发现，构建个人知识库</p></div>
+      <div style="display:flex;gap:9px">
+        <button class="btn btno btnsm" onclick="expNt()">导出 Markdown</button>
+        <button class="btn btng btnsm" onclick="addNt()">+ 添加笔记</button>
+      </div>
+    </div>
+    <div class="ntgrid" id="ntgrid"></div>
+  </div>
+</div>
+
+<!-- STATUS BAR -->
+<div id="sb"><div class="sbdot" id="sbdot"></div><span id="sbtxt">就绪</span><span style="margin-left:auto;opacity:.45">纵览 v2.0 · 全球历史智能平台 · DeepSeek Powered</span></div>
+
+<script>
+// ━━━ STATE ━━━
+const S={view:'h',year:null,apiKey:localStorage.getItem('zl_k')||'',cache:{},notes:JSON.parse(localStorage.getItem('zl_n')||'[]'),chatH:[],tlDone:false,fgDone:false};
+const IS={};let ISc=0;
+const isv=o=>{const id='i'+(++ISc);IS[id]=o;return id};
+const igv=id=>IS[id];
+
+// ━━━ STAR FIELD ━━━
+(()=>{
+  const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+  let W,H,stars=[],shots=[];
+  const rsz=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;mkS()};
+  const mkS=()=>{stars=Array.from({length:240},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.2,o:Math.random()*.65+.1,vy:Math.random()*.12+.02,tw:Math.random()*Math.PI*2}))};
+  const draw=()=>{
+    ctx.clearRect(0,0,W,H);
+    const nb=ctx.createRadialGradient(W*.5,H*.3,0,W*.5,H*.3,W*.55);
+    nb.addColorStop(0,'rgba(200,168,75,.02)');nb.addColorStop(1,'transparent');
+    ctx.fillStyle=nb;ctx.fillRect(0,0,W,H);
+    stars.forEach(s=>{
+      s.tw+=.012;s.y-=s.vy;if(s.y<-2){s.y=H+2;s.x=Math.random()*W}
+      const op=s.o*(.72+.28*Math.sin(s.tw));
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,245,230,${op})`;ctx.fill();
+    });
+    if(Math.random()<.03){ctx.beginPath();ctx.arc(Math.random()*W,Math.random()*H,.7,0,Math.PI*2);ctx.fillStyle=`rgba(200,168,75,${Math.random()*.3+.05})`;ctx.fill()}
+    if(shots.length<3&&Math.random()<.004)shots.push({x:Math.random()*W,y:Math.random()*H*.4,vx:Math.random()*4+2,vy:Math.random()*2+.8,life:1});
+    shots=shots.filter(s=>s.life>0);
+    shots.forEach(s=>{
+      s.x+=s.vx;s.y+=s.vy;s.life-=.016;
+      const g=ctx.createLinearGradient(s.x,s.y,s.x-s.vx*14,s.y-s.vy*14);
+      g.addColorStop(0,`rgba(255,245,200,${s.life})`);g.addColorStop(1,'rgba(200,168,75,0)');
+      ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x-s.vx*14,s.y-s.vy*14);ctx.strokeStyle=g;ctx.lineWidth=1.4;ctx.stroke();
+    });
+    requestAnimationFrame(draw);
+  };
+  rsz();draw();addEventListener('resize',rsz);
+})();
+
+// ━━━ ERAS ━━━
+const ERAS=[
+  {n:-100000,x:-3500,nm:'史前时代',c:'#8b7355'},
+  {n:-3500,x:-2000,nm:'远古文明：苏美尔与埃及',c:'#c07020'},
+  {n:-2000,x:-800,nm:'青铜时代文明',c:'#b08020'},
+  {n:-800,x:-200,nm:'轴心时代·哲学觉醒',c:'#6080b0'},
+  {n:-200,x:200,nm:'古典帝国鼎盛',c:'#a04040'},
+  {n:200,x:600,nm:'古典文明衰落期',c:'#705040'},
+  {n:600,x:1000,nm:'中世纪早期·伊斯兰兴起',c:'#507060'},
+  {n:1000,x:1300,nm:'中世纪盛期·十字军时代',c:'#506090'},
+  {n:1300,x:1500,nm:'中世纪晚期·黑死病时代',c:'#604070'},
+  {n:1500,x:1650,nm:'大航海时代·宗教改革',c:'#407060'},
+  {n:1650,x:1800,nm:'启蒙时代·科学革命',c:'#6050a0'},
+  {n:1800,x:1914,nm:'工业革命·民族主义时代',c:'#806040'},
+  {n:1914,x:1945,nm:'两次世界大战时期',c:'#803030'},
+  {n:1945,x:1991,nm:'冷战时代·去殖民化',c:'#406880'},
+  {n:1991,x:2010,nm:'后冷战·全球化时代',c:'#407050'},
+  {n:2010,x:9999,nm:'信息时代·新世纪',c:'#4060a0'}
+];
+const getEra=y=>ERAS.find(e=>y>=e.n&&y<e.x)||ERAS[0];
+const yStr=y=>y<0?`公元前 ${Math.abs(y)} 年`:`公元 ${y} 年`;
+const yDisp=y=>y<0?`前${Math.abs(y)}`:`${y}`;
+
+function updEra(v){
+  const y=parseInt(v),el=document.getElementById('eralbl');
+  if(isNaN(y)){el.textContent='← 输入任意年份，如 1453、-500（公元前500年）';el.style.color='var(--gold)';return}
+  const e=getEra(y);el.textContent=`${yStr(y)} · ${e.nm}`;el.style.color=e.c;
+}
+function setY(y){document.getElementById('yi').value=y;updEra(y);S.year=y}
+
+// ━━━ VIEW SWITCH ━━━
+function showV(v){
+  document.querySelectorAll('.vw').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach(e=>e.classList.remove('on'));
+  const el=document.getElementById('v'+v);if(el)el.classList.add('on');
+  const tab=document.querySelector('[data-v="'+v+'"]');if(tab)tab.classList.add('on');
+  S.view=v;window.scrollTo(0,0);
+  if(v==='tl')renderTL();
+  if(v==='nt')renderNts();
+  if(v==='fg')initFigs();
+  if(v==='mp')initMp();
+}
+
+// ━━━ API ━━━
+function openApi(){document.getElementById('apim').classList.add('on');document.getElementById('apiinp').value=S.apiKey}
+function closeApi(){document.getElementById('apim').classList.remove('on')}
+function saveApi(){S.apiKey=document.getElementById('apiinp').value.trim();localStorage.setItem('zl_k',S.apiKey);closeApi();setSt('API 密钥已保存')}
+
+function setSt(m,ok=true){
+  document.getElementById('sbtxt').textContent=m;
+  const d=document.getElementById('sbdot');
+  d.style.background=ok?'var(--green)':'var(--red)';
+  d.style.animation=ok?'glw 2s ease infinite':'none';
+  setTimeout(()=>{document.getElementById('sbtxt').textContent='就绪';d.style.background='var(--green)';d.style.animation='glw 2s ease infinite'},4500);
+}
+function setLd(m){document.getElementById('sbtxt').textContent=m;document.getElementById('sbdot').style.background='var(--gold)';document.getElementById('sbdot').style.animation='pulse 1s ease infinite'}
+function clrLd(){document.getElementById('sbdot').style.animation='glw 2s ease infinite';document.getElementById('sbdot').style.background='var(--green)';document.getElementById('sbtxt').textContent='就绪'}
+
+// ━━━ DEEPSEEK ━━━
+async function callDS(sys,usr,json=true,maxT=8192){
+  if(!S.apiKey){openApi();throw new Error('请先配置 API Key')}
+  const body={model:'deepseek-chat',max_tokens:maxT,temperature:.3,messages:[{role:'system',content:sys},{role:'user',content:usr}]};
+  if(json)body.response_format={type:'json_object'};
+  const r=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.apiKey},body:JSON.stringify(body)});
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error?.message||'HTTP '+r.status)}
+  const d=await r.json();
+  const c=d.choices?.[0]?.message?.content||'';
+  if(!json)return c;
+  // 1. Direct parse
+  try{return JSON.parse(c)}catch(e){}
+  // 2. Extract JSON block from markdown wrapping
+  const block=(c.match(/```json\s*([\s\S]*?)\s*```/)||[null,null])[1]||c.match(/\{[\s\S]*/)?.[0]||c;
+  // 3. Repair: trailing commas, then close unclosed structures from truncation
+  function repairJSON(s){
+    s=s.replace(/,(\s*[}\]])/g,'$1');// trailing commas
+    s=s.replace(/([^"\\]|^)"([^"\\]*(?:\\.[^"\\]*)*)$/m,(m,p1,p2)=>p1+'"'+p2+'"');// unclosed string
+    // Count unclosed braces/brackets
+    let brace=0,bracket=0,inStr=false,prev='';
+    for(const ch of s){
+      if(ch==='"'&&prev!=='\\')inStr=!inStr;
+      if(!inStr){if(ch==='{')brace++;else if(ch==='}')brace--;else if(ch==='[')bracket++;else if(ch===']')bracket--;}
+      prev=ch;
+    }
+    if(inStr)s+='"';
+    if(bracket>0)s+=']'.repeat(bracket);
+    if(brace>0)s+='}}'.repeat(brace).slice(0,brace)+'}';// simplified
+    // close arrays/objects
+    while(bracket-- >0)s+=']';
+    while(brace-- >0)s+='}';
+    return s;
+  }
+  try{return JSON.parse(repairJSON(block))}catch(e2){throw new Error('数据解析失败，请重试')}
+}
+
+// ━━━ PANORAMA ━━━
+const PSYS=`你是世界顶级历史学家，精通全球各地区通史。以严格JSON格式回复，不得有任何其他文字。每个维度至少6个条目，覆盖全球不同地区，description字段每条150-200字，内容极其详尽准确。`;
+const DMS=[
+  {k:'majorEvents',l:'大事记',i:'📰',c:'#c8a84b',bg:'rgba(200,168,75,.1)',bc:'rgba(200,168,75,.28)'},
+  {k:'politics',l:'政治格局',i:'🏛️',c:'#4a7fd4',bg:'rgba(74,127,212,.1)',bc:'rgba(74,127,212,.28)'},
+  {k:'warfare',l:'战争冲突',i:'⚔️',c:'#e05252',bg:'rgba(224,82,82,.1)',bc:'rgba(224,82,82,.28)'},
+  {k:'science',l:'科技发明',i:'🔬',c:'#52c496',bg:'rgba(82,196,150,.1)',bc:'rgba(82,196,150,.28)'},
+  {k:'culture',l:'文化艺术',i:'🎭',c:'#9b7fe8',bg:'rgba(155,127,232,.1)',bc:'rgba(155,127,232,.28)'},
+  {k:'religion',l:'宗教思想',i:'☯️',c:'#e8a44a',bg:'rgba(232,164,74,.1)',bc:'rgba(232,164,74,.28)'},
+  {k:'economy',l:'经济贸易',i:'💰',c:'#3ab8c8',bg:'rgba(58,184,200,.1)',bc:'rgba(58,184,200,.28)'},
+  {k:'society',l:'社会生活',i:'🏘️',c:'#d9844a',bg:'rgba(217,132,74,.1)',bc:'rgba(217,132,74,.28)'},
+  {k:'keyFigures',l:'重要人物',i:'👑',c:'#c8a84b',bg:'rgba(200,168,75,.1)',bc:'rgba(200,168,75,.28)'}
+];
+const RGL={eastAsia:'东亚',southAsia:'南亚',southeastAsia:'东南亚',centralAsia:'中亚',middleEast:'中东/西亚',northAfrica:'北非',subSaharan:'撒哈拉以南非洲',westernEurope:'西欧',easternEurope:'东欧',northernEurope:'北欧',southernEurope:'南欧',americas:'美洲',oceania:'大洋洲'};
+
+function mkPanoP(y){
+  const e=getEra(y),ys=yStr(y);
+  return`为${ys}（${e.nm}）提供全球历史全景报告。
+
+严格要求（必须遵守，否则输出会被截断导致解析失败）：
+1. majorEvents/politics/warfare/science/culture/religion/economy/society 每个字段严格提供5条（不多不少）
+2. description每条严格控制在50字以内
+3. significance每条15字以内
+4. keyFigures提供6位人物，achievement/legacy各30字以内
+5. worldAtGlance每项40字以内
+6. 覆盖全球不同地区（东亚/南亚/中东/欧洲/非洲/美洲均要出现），提供具体人名地名日期
+
+严格JSON格式，不要任何其他文字：{"year":${y},"era":"时代名称","globalContext":"80字全球背景","majorEvents":[{"title":"标题","subtitle":"地点/参与方","region":"eastAsia|southAsia|southeastAsia|centralAsia|middleEast|northAfrica|subSaharan|westernEurope|easternEurope|americas","date":"时间","participants":["人物"],"description":"50字以内","significance":"15字","tags":["标签"]}],"politics":[同格式5条],"warfare":[同格式5条],"science":[同格式5条],"culture":[同格式5条],"religion":[同格式5条],"economy":[同格式5条],"society":[同格式5条],"keyFigures":[{"name":"姓名","nameAlt":"外文名","region":"地区","role":"身份","lifespan":"生卒年","yearActivity":"该年活动20字","achievement":"成就30字","legacy":"影响20字","tags":[""]}],"worldAtGlance":{"eastAsia":"40字","southAsia":"40字","middleEast":"40字","europe":"40字","africa":"40字","americas":"40字"}}`;
+}
+
+function navSrch(){
+  const v=document.getElementById('navsrch').value.trim();
+  if(!v)return;
+  const y=parseInt(v);
+  if(!isNaN(y)&&v.match(/^-?\d+$/)){setY(y);explore()}
+  else{showV('ad');document.getElementById('adinp').value='请详细介绍：'+v;sendChat()}
+}
+
+function explore(){
+  const v=document.getElementById('yi').value.trim();
+  const y=parseInt(v);
+  if(isNaN(y)){alert('请输入有效年份，如 1453 或 -500');return}
+  S.year=y;showV('p');loadPano(y);
+}
+
+async function loadPano(y){
+  const ck='p'+y;
+  showPanoLd(y);setLd('正在解析 '+yStr(y)+'...');
+  try{
+    const data=S.cache[ck]||(S.cache[ck]=await callDS(PSYS,mkPanoP(y)));
+    S.panoData=data;renderPano(data);clrLd();setSt('已加载 '+yStr(y)+' 全景');document.getElementById('mpyr').value=y;document.getElementById('mp-yr-lbl').textContent=yStr(y);
+  }catch(e){
+    // Retry with minimal prompt on JSON failure
+    if(e.message.includes('解析')||e.message.includes('格式')){
+      try{
+        setLd('正在以简化模式重新获取...');
+        const simpleP=`为${yStr(y)}提供历史概况，严格JSON：{"year":${y},"era":"时代","globalContext":"100字背景","majorEvents":[{"title":"","subtitle":"","region":"eastAsia","date":"","participants":[""],"description":"30字","significance":"10字","tags":[""]}],"politics":[同格式3条],"warfare":[同格式3条],"science":[同格式3条],"culture":[同格式3条],"religion":[同格式2条],"economy":[同格式2条],"society":[同格式2条],"keyFigures":[{"name":"","nameAlt":"","region":"","role":"","lifespan":"","yearActivity":"","achievement":"20字","legacy":"15字","tags":[""]}],"worldAtGlance":{"eastAsia":"30字","southAsia":"30字","middleEast":"30字","europe":"30字","africa":"20字","americas":"20字"}}`;
+        const data=await callDS(PSYS,simpleP);
+        S.cache[ck]=data;S.panoData=data;renderPano(data);clrLd();setSt('已加载（简化模式）');
+        return;
+      }catch(e2){}
+    }
+    clrLd();setSt('加载失败: '+e.message,false);
+    document.getElementById('phctx').innerHTML='<div style="color:var(--red);padding:16px">加载失败：'+e.message+'<br><button class="btn btno btnsm" style="margin-top:10px" onclick="loadPano('+y+')">重试</button></div>';
+  }
+}
+
+function showPanoLd(y){
+  const e=getEra(y);
+  document.getElementById('phyr').textContent=yDisp(y);
+  document.getElementById('phera').innerHTML='✦ '+e.nm;
+  document.getElementById('phera').style.color=e.c;
+  document.getElementById('phctx').innerHTML='<div class="sk skl" style="width:88%;margin:0 auto 8px"></div><div class="sk skl" style="width:76%;margin:0 auto 8px"></div><div class="sk skl" style="width:82%;margin:0 auto 8px"></div><div class="sk sks" style="width:66%;margin:0 auto"></div>';
+  document.getElementById('phstats').innerHTML='';
+  const sk6=Array(6).fill('<div class="rgc"><div class="sk skl" style="width:50%;margin-bottom:7px"></div><div class="sk sks"></div><div class="sk sks" style="width:72%"></div></div>').join('');
+  document.getElementById('wg').innerHTML=sk6;
+  const skd=Array(9).fill('<div class="dc"><div class="dchd"><div class="sk" style="width:42px;height:42px;border-radius:10px;flex-shrink:0"></div><div style="flex:1"><div class="sk skl" style="width:55%;margin-bottom:6px"></div><div class="sk sks" style="width:38%"></div></div></div><div class="dcbd"><div class="sk skl" style="margin-bottom:6px"></div><div class="sk sks" style="width:58%;margin-bottom:11px"></div><div class="sk skl" style="margin-bottom:6px"></div><div class="sk sks" style="width:66%"></div></div></div>').join('');
+  document.getElementById('dg').innerHTML=skd;
+}
+
+function renderPano(d){
+  const y=d.year,e=getEra(y);
+  document.getElementById('phyr').textContent=yDisp(y);
+  document.getElementById('phera').innerHTML='✦ '+(d.era||e.nm);
+  document.getElementById('phera').style.color=e.c;
+  typeW(document.getElementById('phctx'),d.globalContext||'');
+  const tot=DMS.slice(0,8).reduce((s,dm)=>s+(d[dm.k]?.length||0),0);
+  document.getElementById('phstats').innerHTML=`<div class="phstat"><div class="phsn">${tot}</div><div class="phsl">历史条目</div></div><div class="phstat"><div class="phsn">${d.keyFigures?.length||0}</div><div class="phsl">重要人物</div></div><div class="phstat"><div class="phsn">6</div><div class="phsl">地区概览</div></div><div class="phstat"><div class="phsn">9</div><div class="phsl">历史维度</div></div>`;
+  const wg=d.worldAtGlance||{};
+  const rgs=[{k:'eastAsia',l:'东亚',c:'#e8a44a'},{k:'southAsia',l:'南亚',c:'#e07848'},{k:'middleEast',l:'中东',c:'#d97830'},{k:'europe',l:'欧洲',c:'#4a6090'},{k:'africa',l:'非洲',c:'#804830'},{k:'americas',l:'美洲',c:'#408060'}];
+  document.getElementById('wg').innerHTML=rgs.map(r=>{
+    const sid=isv({region:r.l,text:wg[r.k]||'暂无数据',year:y,_type:'region'});
+    return'<div class="rgc" style="--rc:'+r.c+'" onclick="openDet(\''+sid+'\')"><div class="rgnm">'+r.l+'</div><div class="rgtxt">'+(wg[r.k]||'暂无数据')+'</div></div>';
+  }).join('');
+  document.getElementById('dg').innerHTML=DMS.map((dm,idx)=>{
+    const items=d[dm.k]||[];
+    return'<div class="dc" style="animation:fiu .5s '+(idx*.06)+'s ease both"><div class="dchd"><div class="dcico" style="background:'+dm.bg+';border-color:'+dm.bc+';color:'+dm.c+'">'+dm.i+'</div><div><div class="dct">'+dm.l+'</div><div class="dcsub">'+items.length+' 条记录</div></div></div><div class="dcbd">'+items.map((item,j)=>{const sid=isv({...item,_dm:dm.l,_ico:dm.i,_c:dm.c});return mkDI(item,dm,j===items.length-1,sid)}).join('')+'</div></div>';
+  }).join('');
+}
+
+function mkDI(item,dm,last,sid){
+  const isFig=!!item.role&&!item.title;
+  const t=item.title||item.name||'';
+  const sub=isFig?(item.role||'')+(item.lifespan?' · '+item.lifespan:''):(item.date||'');
+  const rgn=item.region?'<span class="dirgn">'+(RGL[item.region]||item.region)+'</span>':'';
+  return'<div class="di'+(last?' last':'')+'" onclick="openDet(\''+sid+'\')"><div class="dit">'+t+'</div><div class="disub">'+rgn+'<span>'+((item.subtitle||sub||'')).replace(/'/g,"&#39;")+'</span></div></div>';
+}
+
+function expDm(allId,btn){
+  const {items,dm}=igv(allId);
+  btn.parentElement.innerHTML=items.map((item,j)=>{const sid=isv({...item,_dm:dm.l,_ico:dm.i,_c:dm.c});return mkDI(item,dm,j===items.length-1,sid)}).join('');
+}
+
+// ━━━ MODAL ━━━
+function openDet(sid){
+  const item=igv(sid);if(!item)return;
+  document.getElementById('detm').classList.add('on');
+  const c=document.getElementById('detc');
+  if(item._type==='region'){
+    c.innerHTML='<div class="mtag" style="background:rgba(58,184,200,.1);color:var(--teal);border:1px solid rgba(58,184,200,.3)">🌍 地区概览</div><div class="mtit">'+item.region+'</div><div class="msep"></div><div class="msec">历史概况</div><div class="mtxt">'+(item.text||'暂无数据')+'</div><div class="msep"></div><button class="btn btno btnsm" onclick="closeM();showV(\'ad\');askAd(\'详细介绍'+item.region+'在'+yStr(item.year)+'前后的历史发展\')">深度探索此地区</button>';
+    return;
+  }
+  const isFig=!!item.role&&!item.title;
+  if(isFig){
+    c.innerHTML='<div class="mtag" style="background:rgba(200,168,75,.1);color:var(--gold);border:1px solid rgba(200,168,75,.3)">👑 历史人物</div><div class="mtit">'+(item.name||'')+'</div><div class="msub">'+(item.nameAlt?'<span>'+item.nameAlt+'</span><span>·</span>':'')+'<span style="color:var(--gold)">'+(item.role||'')+'</span>'+(item.lifespan?'<span>·</span><span>'+item.lifespan+'</span>':'')+(item.region?'<span>·</span><span>'+(RGL[item.region]||item.region)+'</span>':'')+'</div><div class="msep"></div>'+(item.yearActivity?'<div class="msec">本年度活动</div><div class="mtxt">'+item.yearActivity+'</div><div class="msep"></div>':'')+'<div class="msec">主要成就</div><div class="mtxt">'+(item.achievement||'')+'</div>'+(item.legacy?'<div class="msep"></div><div class="msec">历史遗产</div><div class="mtxt">'+item.legacy+'</div>':'')+'<div class="mchips" style="margin-top:14px">'+(item.tags||[]).map(t=>'<span class="chip">'+t+'</span>').join('')+'</div><div class="msep"></div><div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn btno btnsm" onclick="closeM();showV(\'ad\');askAd(\'详细介绍历史人物：'+(item.name||'').replace(/'/g,"")+'的一生与历史影响\')">AI顾问深入了解</button><button class="btn btng btnsm" onclick="openFigFull(\''+(item.name||'').replace(/'/g,'')+'\')" >查看完整传记 →</button></div>';
+  } else {
+    c.innerHTML='<div class="mtag" style="background:rgba(200,168,75,.08);color:'+(item._c||'var(--gold)')+';border:1px solid '+(item._c||'var(--gold)')+'44">'+(item._ico||'📰')+' '+(item._dm||'历史事件')+'</div><div class="mtit">'+(item.title||'')+'</div><div class="msub">'+(item.date?'<span>🗓 '+item.date+'</span><span>·</span>':'')+(item.region?'<span>📍 '+(RGL[item.region]||item.region)+'</span>':'')+(item.subtitle?'<span>· '+item.subtitle+'</span>':'')+'</div>'+(item.participants&&item.participants.filter(p=>p).length?'<div class="msec">相关人物 / 势力</div><div class="mchips">'+(item.participants.filter(p=>p).map(p=>'<span class="figchip" onclick="closeM();openFigFull(\''+p.replace(/'/g,'')+'\')">'+p+'</span>').join(''))+'</div><div class="msep"></div>':'')+'<div class="msec">事件详情</div><div class="mtxt">'+(item.description||'')+'</div>'+(item.significance?'<div class="msep"></div><div class="msec">历史意义</div><div class="mtxt">'+item.significance+'</div>':'')+'<div class="mchips" style="margin-top:14px">'+(item.tags||[]).map(t=>'<span class="chip">'+t+'</span>').join('')+'</div><div class="msep"></div><div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn btno btnsm" onclick="closeM();showV(\'ad\');askAd(\'请详细介绍这个历史事件：'+(item.title||'').replace(/'/g,'')+'\')" >AI顾问提问</button><button class="btn btng btnsm" onclick="saveNt(\''+(item.title||'').replace(/'/g,'').slice(0,40)+'\',\''+(item.description||'').replace(/'/g,'').replace(/\n/g,' ').slice(0,300)+'\')" >保存到档案</button></div>';
+  }
+}
+
+function closeM(){document.getElementById('detm').classList.remove('on')}
+
+// ━━━ FIGURES ━━━
+const FGFEAT=[
+  {n:'凯撒',a:'Julius Caesar',r:'罗马独裁者',l:'前100–前44年',i:'🏛️'},
+  {n:'武则天',a:'Wu Zetian',r:'唐朝女皇',l:'624–705年',i:'👑'},
+  {n:'成吉思汗',a:'Genghis Khan',r:'蒙古帝国大汗',l:'1162–1227年',i:'⚔️'},
+  {n:'达芬奇',a:'Leonardo da Vinci',r:'艺术家与科学家',l:'1452–1519年',i:'🎨'},
+  {n:'拿破仑',a:'Napoleon Bonaparte',r:'法国皇帝',l:'1769–1821年',i:'🗺️'},
+  {n:'穆罕默德',a:'Muhammad',r:'伊斯兰先知',l:'约570–632年',i:'☪️'},
+  {n:'亚历山大大帝',a:'Alexander the Great',r:'马其顿国王',l:'前356–前323年',i:'⚔️'},
+  {n:'牛顿',a:'Isaac Newton',r:'物理学家/数学家',l:'1643–1727年',i:'🔭'},
+  {n:'克娄巴特拉',a:'Cleopatra VII',r:'埃及女王',l:'前69–前30年',i:'👸'},
+  {n:'马可·波罗',a:'Marco Polo',r:'探险家/旅行家',l:'1254–1324年',i:'🧭'},
+  {n:'孔子',a:'Confucius',r:'儒家学派创始人',l:'前551–前479年',i:'📚'},
+  {n:'伽利略',a:'Galileo Galilei',r:'天文学家/物理学家',l:'1564–1642年',i:'🔭'}
+];
+
+function initFigs(){
+  if(S.fgDone)return;S.fgDone=true;
+  document.getElementById('fggrid').innerHTML=FGFEAT.map(f=>'<div class="fgc" onclick="openFigFull(\''+f.n+'\')"><div class="fgav">'+f.i+'</div><div class="fgnm">'+f.n+'</div><div class="fgalt">'+f.a+'</div><div class="fgrole">'+f.r+'</div><div class="fgyr">'+f.l+'</div><div class="fgprev" style="color:var(--t4);font-style:italic">点击查看 AI 生成详细传记</div></div>').join('');
+}
+
+function srchFig(){
+  const n=document.getElementById('fginp').value.trim();
+  if(!n)return;openFigFull(n);
+}
+
+const FSYS=`你是世界顶级历史学家，以JSON格式提供历史人物详细传记，内容极其详尽准确。`;
+async function openFigFull(name){
+  if(!S.apiKey){openApi();return}
+  document.getElementById('detm').classList.add('on');
+  const c=document.getElementById('detc');
+  c.innerHTML='<div class="mload"><div class="mspin"></div><div>正在查询 '+name+' 的历史资料...</div></div>';
+  const ck='fg_'+name;setLd('查询 '+name+' 的传记...');
+  try{
+    const d=S.cache[ck]||(S.cache[ck]=await callDS(FSYS,'请提供历史人物"'+name+'"的详细传记。JSON格式：{"name":"","nameAlt":"别名/外文名","born":"出生年份和地点","died":"死亡年份","lifespan":"生卒年份","role":"历史身份","region":"地区","era":"所处时代","earlyLife":"早年生涯150字","rise":"崛起过程150字","achievements":[{"title":"成就标题","description":"详细描述100字"}],"majorEvents":[{"year":"年份","event":"事件","detail":"详细说明"}],"legacy":"历史遗产和影响200字","controversies":"争议与不同评价100字","quotes":["名言1","名言2"],"relatedFigures":["相关人物1","相关人物2"],"tags":[""]}'));
+    clrLd();
+    c.innerHTML='<div class="mtag" style="background:rgba(200,168,75,.1);color:var(--gold);border:1px solid rgba(200,168,75,.3)">👑 历史人物传记</div><div class="mtit">'+(d.name||name)+'</div><div class="msub">'+(d.nameAlt?'<span>'+d.nameAlt+'</span><span>·</span>':'')+'<span style="color:var(--gold)">'+(d.role||'')+'</span>'+(d.lifespan?'<span>·</span><span>'+d.lifespan+'</span>':'')+(d.era?'<span>·</span><span>'+d.era+'</span>':'')+'</div><div class="msep"></div>'+(d.earlyLife?'<div class="msec">早年生涯</div><div class="mtxt">'+d.earlyLife+'</div><div class="msep"></div>':'')+(d.rise?'<div class="msec">崛起历程</div><div class="mtxt">'+d.rise+'</div><div class="msep"></div>':'')+(d.achievements&&d.achievements.length?'<div class="msec">主要成就</div>'+(d.achievements.map(a=>'<div style="margin-bottom:12px"><div style="font-weight:600;color:var(--t1);font-size:14px;margin-bottom:4px">'+a.title+'</div><div class="mtxt">'+a.description+'</div></div>').join(''))+'<div class="msep"></div>':'')+(d.majorEvents&&d.majorEvents.length?'<div class="msec">重要事件年表</div>'+(d.majorEvents.map(e=>'<div class="tlchip"><div class="tlyrb">'+e.year+'</div><div><div style="font-size:13.5px;font-weight:500;color:var(--t1);margin-bottom:3px">'+e.event+'</div><div style="font-size:12px;color:var(--t3)">'+e.detail+'</div></div></div>').join(''))+'<div class="msep"></div>':'')+(d.legacy?'<div class="msec">历史遗产</div><div class="mtxt">'+d.legacy+'</div><div class="msep"></div>':'')+(d.controversies?'<div class="msec">历史争议</div><div class="mtxt">'+d.controversies+'</div><div class="msep"></div>':'')+(d.quotes&&d.quotes.length?'<div class="msec">名言</div>'+(d.quotes.map(q=>'<div style="padding:10px;border-left:3px solid var(--gold);margin-bottom:9px;font-style:italic;color:var(--t2);font-size:14px">"'+q+'"</div>').join(''))+'<div class="msep"></div>':'')+(d.relatedFigures&&d.relatedFigures.length?'<div class="msec">相关人物</div><div class="mchips">'+(d.relatedFigures.map(f=>'<span class="figchip" onclick="openFigFull(\''+f.replace(/'/g,'')+'\')">'+f+'</span>').join(''))+'</div><div class="msep"></div>':'')+'<div class="mchips">'+(d.tags||[]).map(t=>'<span class="chip">'+t+'</span>').join('')+'</div><div style="margin-top:18px;display:flex;gap:9px"><button class="btn btno btnsm" onclick="closeM();showV(\'ad\');askAd(\'深度分析历史人物 '+(d.name||name).replace(/'/g,'')+'的历史影响与遗产\')">AI 顾问深入探讨</button><button class="btn btng btnsm" onclick="saveNt(\''+(d.name||name)+' 传记\',\''+(d.legacy||'').replace(/'/g,'').replace(/\n/g,' ').slice(0,300)+'\')" >保存到档案</button></div>';
+    // add to grid
+    if(S.view==='fg'){
+      const grid=document.getElementById('fggrid');
+      if(!grid.querySelector('[data-fn="'+name+'"]')){
+        const el=document.createElement('div');
+        el.className='fgc';el.setAttribute('data-fn',name);el.setAttribute('style','animation:fiu .4s ease');
+        el.onclick=()=>openFigFull(name);
+        el.innerHTML='<div class="fgav">👤</div><div class="fgnm">'+(d.name||name)+'</div><div class="fgalt">'+(d.nameAlt||'')+'</div><div class="fgrole">'+(d.role||'')+'</div><div class="fgyr">'+(d.lifespan||'')+'</div><div class="fgprev">'+(d.legacy||'').slice(0,90)+'...</div>';
+        grid.prepend(el);
+      }
+    }
+  }catch(e){
+    clrLd();setSt('查询失败',false);
+    c.innerHTML='<div style="color:var(--red);padding:16px">查询失败：'+e.message+'<br><button class="btn btno btnsm" style="margin-top:10px" onclick="openFigFull(\''+name+'\')">重试</button></div>';
+  }
+}
+
+// ━━━ TIMELINE ━━━
+const TLEV=[
+  // 远古文明
+  {y:-3500,l:'苏美尔文字诞生',c:'#c8a020'},{y:-3100,l:'古埃及统一',c:'#d4a030'},
+  {y:-2560,l:'吉萨金字塔建成',c:'#c8a020'},{y:-2350,l:'阿卡德帝国',c:'#b89030'},
+  {y:-1750,l:'汉谟拉比法典',c:'#c8a020'},{y:-1600,l:'商朝建立',c:'#e8a44a'},
+  {y:-1200,l:'特洛伊战争',c:'#a07030'},{y:-1046,l:'西周建立',c:'#e8a44a'},
+  {y:-900,l:'腓尼基扩张',c:'#8090c0'},{y:-753,l:'罗马建城',c:'#a04040'},
+  // 轴心时代
+  {y:-600,l:'波斯帝国兴起',c:'#c87030'},{y:-563,l:'佛陀诞生（南亚）',c:'#6090a8'},
+  {y:-551,l:'孔子诞生（东亚）',c:'#e8a44a'},{y:-509,l:'罗马共和国',c:'#a04040'},
+  {y:-500,l:'雅典民主鼎盛',c:'#5070a8'},{y:-490,l:'马拉松战役',c:'#a04040'},
+  {y:-400,l:'苏格拉底之死',c:'#5070a8'},{y:-356,l:'亚历山大大帝诞生',c:'#a04040'},
+  {y:-323,l:'亚历山大帝国分裂',c:'#a04040'},{y:-221,l:'秦统一中国',c:'#e8a44a'},
+  {y:-202,l:'汉朝建立',c:'#e8a44a'},{y:-44,l:'凯撒遇刺',c:'#a04040'},
+  // 古典帝国
+  {y:-27,l:'罗马帝国建立',c:'#a04040'},{y:1,l:'公元元年',c:'#808080'},
+  {y:105,l:'蔡伦改进造纸术',c:'#e8a44a'},{y:220,l:'汉朝灭亡',c:'#e8a44a'},
+  {y:313,l:'基督教合法化',c:'#7060a0'},{y:330,l:'君士坦丁堡建立',c:'#a04040'},
+  {y:376,l:'匈奴西迁引发民族大迁徙',c:'#c8a84b'},{y:410,l:'西哥特洗劫罗马',c:'#804040'},
+  {y:476,l:'西罗马帝国灭亡',c:'#604040'},
+  // 中世纪早期
+  {y:527,l:'查士丁尼一世登基',c:'#6060a0'},{y:570,l:'穆罕默德诞生',c:'#c87030'},
+  {y:618,l:'唐朝建立',c:'#e8a44a'},{y:632,l:'伊斯兰哈里发国兴起',c:'#c87030'},
+  {y:711,l:'伊斯兰征服伊比利亚',c:'#c87030'},{y:732,l:'图尔战役',c:'#6060a0'},
+  {y:751,l:'阿拔斯王朝建立',c:'#c87030'},{y:800,l:'查理曼加冕',c:'#4a6090'},
+  {y:840,l:'维京人扩张',c:'#4880a8'},{y:907,l:'唐朝灭亡',c:'#e8a44a'},
+  {y:960,l:'宋朝建立',c:'#e8a44a'},
+  // 中世纪盛期
+  {y:1054,l:'基督教大分裂',c:'#7060a0'},{y:1066,l:'诺曼征服英格兰',c:'#4a6090'},
+  {y:1096,l:'第一次十字军东征',c:'#a04040'},{y:1187,l:'萨拉丁收复耶路撒冷',c:'#c87030'},
+  {y:1206,l:'蒙古帝国建立',c:'#c8a84b'},{y:1215,l:'大宪章签署',c:'#4a6090'},
+  {y:1258,l:'蒙古攻陷巴格达',c:'#c8a84b'},{y:1271,l:'马可·波罗东行',c:'#c8a84b'},
+  {y:1347,l:'黑死病席卷欧洲',c:'#804040'},{y:1368,l:'明朝建立',c:'#e8a44a'},
+  // 近代早期
+  {y:1438,l:'印加帝国扩张',c:'#408060'},{y:1440,l:'活字印刷术（欧洲）',c:'#4a7090'},
+  {y:1453,l:'东罗马帝国灭亡',c:'#806040'},{y:1492,l:'哥伦布抵达美洲',c:'#408060'},
+  {y:1498,l:'达伽马抵达印度',c:'#408060'},{y:1517,l:'宗教改革开始',c:'#7060a0'},
+  {y:1526,l:'莫卧儿帝国建立',c:'#c87030'},{y:1543,l:'哥白尼日心说',c:'#408090'},
+  {y:1588,l:'无敌舰队覆灭',c:'#4a6090'},{y:1618,l:'三十年战争爆发',c:'#804040'},
+  {y:1644,l:'清朝建立',c:'#e8a44a'},{y:1648,l:'威斯特伐利亚和约',c:'#4a6090'},
+  {y:1687,l:'牛顿发表引力定律',c:'#408090'},{y:1707,l:'大英帝国成立',c:'#4a6090'},
+  // 启蒙与革命
+  {y:1756,l:'七年战争',c:'#804040'},{y:1776,l:'美国独立宣言',c:'#4080a0'},
+  {y:1789,l:'法国大革命爆发',c:'#a04060'},{y:1804,l:'拿破仑称帝',c:'#806040'},
+  {y:1815,l:'维也纳会议',c:'#806040'},{y:1839,l:'鸦片战争爆发',c:'#e8a44a'},
+  {y:1848,l:'欧洲革命年',c:'#7060a0'},{y:1861,l:'美国内战开始',c:'#4080a0'},
+  {y:1868,l:'明治维新',c:'#e8a44a'},{y:1871,l:'德意志帝国统一',c:'#506090'},
+  // 帝国主义与两次大战
+  {y:1884,l:'柏林会议·瓜分非洲',c:'#804848'},{y:1904,l:'日俄战争',c:'#a04040'},
+  {y:1914,l:'第一次世界大战',c:'#a04040'},{y:1917,l:'俄国十月革命',c:'#804040'},
+  {y:1918,l:'一战结束·凡尔赛',c:'#806040'},{y:1929,l:'大萧条爆发',c:'#807040'},
+  {y:1933,l:'希特勒上台',c:'#804040'},{y:1937,l:'中国抗日战争',c:'#e8a44a'},
+  {y:1939,l:'第二次世界大战',c:'#803030'},{y:1941,l:'珍珠港·太平洋战争',c:'#803030'},
+  {y:1944,l:'诺曼底登陆',c:'#4060a0'},{y:1945,l:'二战结束·联合国成立',c:'#408060'},
+  // 冷战与后现代
+  {y:1947,l:'冷战开始·马歇尔计划',c:'#406880'},{y:1948,l:'以色列建国',c:'#c87030'},
+  {y:1949,l:'中华人民共和国成立',c:'#e8a44a'},{y:1950,l:'朝鲜战争',c:'#a04040'},
+  {y:1957,l:'苏联发射人造卫星',c:'#406880'},{y:1962,l:'古巴导弹危机',c:'#806040'},
+  {y:1969,l:'人类首次登月',c:'#4070a0'},{y:1973,l:'石油危机',c:'#c87030'},
+  {y:1978,l:'中国改革开放',c:'#e8a44a'},{y:1989,l:'柏林墙倒塌',c:'#407050'},
+  {y:1991,l:'苏联解体',c:'#607080'},{y:1994,l:'南非民主化',c:'#408060'},
+  {y:2001,l:'9/11·全球反恐战争',c:'#804040'},{y:2008,l:'全球金融危机',c:'#806040'},
+];
+
+function renderTL(){
+  if(S.tlDone)return;S.tlDone=true;
+  const W=4800,pad=100,axisY=270;
+  const SEGS=[
+    {a:-3600,b:-2000,p0:.00,p1:.07},{a:-2000,b:-800, p0:.07,p1:.14},
+    {a:-800, b:200,  p0:.14,p1:.22},{a:200,  b:700,  p0:.22,p1:.28},
+    {a:700,  b:1100, p0:.28,p1:.35},{a:1100, b:1400, p0:.35,p1:.42},
+    {a:1400, b:1600, p0:.42,p1:.50},{a:1600, b:1750, p0:.50,p1:.57},
+    {a:1750, b:1850, p0:.57,p1:.64},{a:1850, b:1900, p0:.64,p1:.71},
+    {a:1900, b:1930, p0:.71,p1:.79},{a:1930, b:1960, p0:.79,p1:.87},
+    {a:1960, b:2010, p0:.87,p1:.95},{a:2010, b:2030, p0:.95,p1:1.00}
+  ];
+  const usable=W-pad*2;
+  function toX(y){
+    const seg=SEGS.find(s=>y>=s.a&&y<=s.b)||SEGS[SEGS.length-1];
+    return pad+usable*(seg.p0+(y-seg.a)/(seg.b-seg.a)*(seg.p1-seg.p0));
+  }
+  const LVLS=[-128,-86,-44, 36, 76,116];
+  const LVL_ORDER=[0,3,1,4,2,5];
+  const TERAS=[
+    {a:-3600,b:-1200,l:'远古文明',c:'rgba(200,160,40,.08)'},
+    {a:-1200,b:-500, l:'青铜晚期/铁器时代',c:'rgba(180,140,30,.07)'},
+    {a:-500, b:300,  l:'古典时代',c:'rgba(100,130,180,.08)'},
+    {a:300,  b:700,  l:'古典文明衰落',c:'rgba(90,90,140,.07)'},
+    {a:700,  b:1100, l:'中世纪早期',c:'rgba(80,90,140,.07)'},
+    {a:1100, b:1400, l:'中世纪盛期',c:'rgba(70,80,130,.07)'},
+    {a:1400, b:1650, l:'大航海时代',c:'rgba(70,120,100,.08)'},
+    {a:1650, b:1800, l:'启蒙时代',c:'rgba(85,70,130,.07)'},
+    {a:1800, b:1870, l:'工业革命',c:'rgba(120,90,60,.08)'},
+    {a:1870, b:1918, l:'帝国主义',c:'rgba(140,80,50,.08)'},
+    {a:1918, b:1945, l:'两次大战',c:'rgba(140,50,50,.09)'},
+    {a:1945, b:2010, l:'冷战/后冷战',c:'rgba(60,90,140,.08)'},
+    {a:2010, b:2030, l:'信息时代',c:'rgba(60,80,150,.07)'},
+  ];
+  let html='<div style="position:relative;height:530px;min-width:'+W+'px">';
+  TERAS.forEach(function(e){
+    var x1=toX(e.a),x2=toX(e.b);
+    html+='<div style="position:absolute;left:'+x1+'px;width:'+(x2-x1)+'px;top:0;height:100%;background:'+e.c+';border-right:1px solid rgba(255,255,255,.04)"><div style="position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:9px;color:rgba(200,168,75,.32);font-weight:700;letter-spacing:1px;text-transform:uppercase">'+e.l+'</div></div>';
+  });
+  html+='<div style="position:absolute;left:'+pad+'px;right:'+pad+'px;top:'+axisY+'px;height:2px;background:linear-gradient(90deg,transparent,rgba(200,168,75,.4),var(--gold),rgba(200,168,75,.4),transparent)"></div>';
+  [-3500,-3000,-2500,-2000,-1500,-1000,-500,0,300,700,1000,1200,1400,1500,1600,1700,1750,1800,1850,1870,1900,1914,1930,1945,1960,1970,1980,1990,2000,2010,2020].forEach(function(y){
+    var x=toX(y);var lbl=y<0?'BC'+Math.abs(y):y===0?'0':y;
+    html+='<div style="position:absolute;left:'+x+'px;top:'+(axisY-6)+'px;transform:translateX(-50%)"><div style="width:1px;height:12px;background:rgba(200,168,75,.2);margin:0 auto"></div><div style="font-size:8px;color:var(--t4);white-space:nowrap;text-align:center;margin-top:2px;font-family:\'JetBrains Mono\',monospace">'+lbl+'</div></div>';
+  });
+  var placed=[];var MIN_SEP=76;
+  TLEV.forEach(function(ev,i){
+    var x=toX(ev.y);
+    var bestLvlIdx=null;
+    for(var li=0;li<LVL_ORDER.length;li++){
+      var idx=LVL_ORDER[li];
+      var conflict=placed.find(function(p){return p.li===idx&&Math.abs(p.x-x)<MIN_SEP});
+      if(!conflict){bestLvlIdx=idx;break}
+    }
+    if(bestLvlIdx===null){
+      var maxD=-1;
+      LVL_ORDER.forEach(function(idx){
+        var d=placed.filter(function(p){return p.li===idx}).reduce(function(m,p){return Math.min(m,Math.abs(p.x-x))},9999);
+        if(d>maxD){maxD=d;bestLvlIdx=idx}
+      });
+    }
+    placed.push({x:x,li:bestLvlIdx});
+    var offset=LVLS[bestLvlIdx];var above=offset<0;
+    var lh=Math.abs(offset)-30;var lt=above?axisY+offset+28:axisY+4;
+    html+='<div style="position:absolute;left:'+x+'px;top:'+lt+'px;width:1px;height:'+lh+'px;background:rgba(200,168,75,.1);transform:translateX(-50%)"></div>';
+    html+='<div style="position:absolute;left:'+x+'px;top:'+(axisY-5)+'px;transform:translateX(-50%);cursor:pointer;z-index:6" onclick="tlNav('+ev.y+')" title="'+ev.l+'">'
+      +'<div style="width:10px;height:10px;border-radius:50%;background:'+ev.c+';box-shadow:0 0 8px '+ev.c+'88;transition:all .22s;margin:0 auto" onmouseover="this.style.transform=\'scale(1.9)\';this.style.boxShadow=\'0 0 20px '+ev.c+'\'" onmouseout="this.style.transform=\'scale(1)\';this.style.boxShadow=\'0 0 8px '+ev.c+'88\'"></div></div>';
+    var lblTop=above?axisY+offset-28:axisY+offset;
+    html+='<div style="position:absolute;left:'+x+'px;top:'+lblTop+'px;transform:translateX(-50%);text-align:center;pointer-events:none;z-index:4;width:90px">'
+      +'<div style="font-size:8.5px;font-weight:700;padding:2px 5px;border-radius:4px;white-space:nowrap;font-family:\'JetBrains Mono\',monospace;display:inline-block;margin-bottom:2px;background:rgba(3,4,13,.92);color:'+ev.c+';border:1px solid '+ev.c+'44">'+(ev.y<0?'前'+Math.abs(ev.y):ev.y)+'</div>'
+      +'<div style="font-size:9px;color:var(--t3);line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-family:\'Noto Serif SC\',serif">'+ev.l+'</div></div>';
+  });
+  html+='</div>';
+  document.getElementById('tlwrap').innerHTML=html;
+}
+
+function tlNav(y){setY(y);showV('p');loadPano(y)}
+
+// ━━━ ADVISOR ━━━
+const ASYS=`你是世界顶级历史学家，精通全球通史。提供深入、详尽、引人入胜的历史分析。用生动的语言讲述历史，结合具体事实、人物和故事。回答在300-600字，流畅易读，重点突出。使用中文。`;
+
+async function sendChat(){
+  const inp=document.getElementById('adinp');
+  const msg=inp.value.trim();
+  if(!msg){return}
+  if(!S.apiKey){openApi();return}
+  inp.value='';inp.style.height='auto';
+  addCM('usr',msg);S.chatH.push({role:'user',content:msg});
+  const el=addCM('ai','<span style="color:var(--t4)">思考中...</span>');
+  setLd('AI 顾问思考中...');
+  try{
+    const msgs=[{role:'system',content:ASYS},...S.chatH.slice(-12)];
+    const r=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.apiKey},body:JSON.stringify({model:'deepseek-chat',max_tokens:2048,temperature:.65,messages:msgs})});
+    const d=await r.json();
+    const ans=d.choices[0].message.content;
+    S.chatH.push({role:'assistant',content:ans});
+    el.innerHTML=ans.replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>');
+    clrLd();
+  }catch(e){el.innerHTML='<span style="color:var(--red)">请求失败：'+e.message+'</span>';clrLd();setSt('请求失败',false)}
+}
+
+function addCM(type,html){
+  const wrap=document.getElementById('admsgs');
+  const div=document.createElement('div');
+  div.className='cm';
+  div.innerHTML='<div class="cmav '+type+'">'+(type==='ai'?'🏛️':'👤')+'</div><div class="cmbody'+(type==='usr'?' usr':'')+'">'+html+'</div>';
+  wrap.appendChild(div);
+  wrap.scrollTop=wrap.scrollHeight;
+  return div.querySelector('.cmbody');
+}
+
+function askAd(q){showV('ad');document.getElementById('adinp').value=q;sendChat()}
+
+// ━━━ NOTES ━━━
+function renderNts(){
+  const g=document.getElementById('ntgrid');
+  if(!S.notes.length){g.innerHTML='<div style="text-align:center;padding:80px 24px;color:var(--t4);grid-column:1/-1"><div style="font-size:44px;margin-bottom:14px">📖</div><div style="font-size:17px;margin-bottom:7px">暂无学习笔记</div><div style="font-size:13px">在浏览历史事件时点击「保存到档案」即可添加</div></div>';return}
+  g.innerHTML=S.notes.map((n,i)=>'<div class="nc"><div class="ncdate">'+new Date(n.d).toLocaleDateString('zh-CN',{year:'numeric',month:'short',day:'numeric'})+'</div><div class="nct">'+n.t+'</div><div class="nctxt">'+n.b+'</div><button class="ncdel" onclick="delNt('+i+')">✕</button></div>').join('');
+}
+
+function saveNt(t,b){S.notes.unshift({t,b,d:Date.now()});localStorage.setItem('zl_n',JSON.stringify(S.notes));setSt('已保存到学习档案')}
+function delNt(i){S.notes.splice(i,1);localStorage.setItem('zl_n',JSON.stringify(S.notes));renderNts()}
+function addNt(){const t=prompt('笔记标题：');if(!t)return;const b=prompt('笔记内容：');if(!b)return;saveNt(t,b);if(S.view==='nt')renderNts()}
+function expNt(){const md=S.notes.map(n=>'## '+n.t+'\n\n'+n.b+'\n\n---').join('\n\n');const blob=new Blob(['# 纵览 · 历史学习档案\n\n'+md],{type:'text/markdown'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='历史学习档案.md';a.click()}
+
+// ━━━ TYPEWRITER ━━━
+function typeW(el,text,spd=10){
+  el.textContent='';let i=0;
+  const cur=document.createElement('span');cur.className='curblink';el.appendChild(cur);
+  const t=setInterval(()=>{if(i<text.length){cur.before(text[i++])}else{clearInterval(t);cur.remove()}},spd);
+}
+
+
+// ━━━ WORLD MAP ━━━
+const RNAMES={
+  northAmerica:'北美洲',centralAmerica:'中美洲/加勒比',southAmerica:'南美洲',
+  westernEurope:'西欧',easternEurope:'东欧/巴尔干',russia:'俄罗斯/西伯利亚',
+  middleEast:'中东/西亚',northAfrica:'北非',subSaharan:'撒哈拉以南非洲',
+  centralAsia:'中亚/草原地带',southAsia:'南亚',eastAsia:'东亚',
+  southeastAsia:'东南亚',oceania:'大洋洲'
+};
+const RNOTES={
+  northAmerica:'涵盖北美大陆，包括现今美国、加拿大、墨西哥等地区',
+  centralAmerica:'玛雅、阿兹特克等古代文明的核心地带',
+  southAmerica:'印加帝国与亚马逊文明的土地',
+  westernEurope:'希腊、罗马文明与中世纪欧洲的核心区域',
+  easternEurope:'斯拉夫民族与拜占庭文明的交汇地',
+  russia:'欧亚草原与西伯利亚广袤土地',
+  middleEast:'人类文明最古老的发源地之一，两河流域文明的摇篮',
+  northAfrica:'古埃及文明与伊斯兰文明的交汇地带',
+  subSaharan:'班图民族扩张与撒哈拉以南多元文明',
+  centralAsia:'丝绸之路的核心通道，游牧民族的故土',
+  southAsia:'印度河流域文明，印度教、佛教的发源地',
+  eastAsia:'中华文明的核心地带，包括中原、朝鲜半岛与日本列岛',
+  southeastAsia:'海上丝绸之路的关键节点',
+  oceania:'太平洋岛链文明与澳大利亚大陆'
+};
+let mpActiveReg=null;
+
+function initMp(){
+  const svg=document.getElementById('mp-svg');
+  if(!svg)return;
+  const tip=document.getElementById('mp-tip');
+  svg.querySelectorAll('.mpreg').forEach(path=>{
+    const rid=path.dataset.rid;
+    path.addEventListener('mouseenter',e=>{
+      tip.textContent=RNAMES[rid]||rid;
+      tip.style.display='block';
+    });
+    path.addEventListener('mousemove',e=>{
+      const r=svg.parentElement.getBoundingClientRect();
+      tip.style.left=(e.clientX-r.left+12)+'px';
+      tip.style.top=(e.clientY-r.top-32)+'px';
+    });
+    path.addEventListener('mouseleave',()=>{tip.style.display='none'});
+    path.addEventListener('click',()=>{
+      svg.querySelectorAll('.mpreg').forEach(p=>p.classList.remove('active'));
+      svg.querySelectorAll('.mplab').forEach(l=>l.classList.remove('active'));
+      path.classList.add('active');
+      svg.querySelectorAll('.mplab[data-rid="'+rid+'"]');
+      mpShowRegion(rid);mpActiveReg=rid;
+    });
+  });
+  // Sync year from panorama if available
+  if(S.year){
+    document.getElementById('mpyr').value=S.year;
+    document.getElementById('mp-yr-lbl').textContent=yStr(S.year);
+  }
+}
+
+function mpExplore(){
+  const v=document.getElementById('mpyr').value.trim();
+  const y=parseInt(v);
+  if(isNaN(y)){alert('请输入有效年份');return}
+  setY(y);
+  document.getElementById('mp-yr-lbl').textContent=yStr(y)+' · '+getEra(y).nm;
+  // If we have panorama data for this year, show it; else load it
+  if(S.panoData&&S.panoData.year===y){
+    if(mpActiveReg)mpShowRegion(mpActiveReg);
+  } else {
+    showV('p');loadPano(y);
+  }
+}
+
+async function mpShowRegion(rid){
+  const side=document.getElementById('mp-side');
+  const nm=RNAMES[rid]||rid;
+  const yr=parseInt(document.getElementById('mpyr').value)||S.year||2000;
+  // Try to get from panorama cache first
+  const wg=S.panoData?.worldAtGlance;
+  let txt='';
+  // Map region id to worldAtGlance key
+  const wgMap={eastAsia:'eastAsia',southAsia:'southAsia',middleEast:'middleEast',
+    westernEurope:'europe',easternEurope:'europe',northAfrica:'africa',
+    subSaharan:'africa',southAmerica:'americas',northAmerica:'americas',centralAmerica:'americas',
+    centralAsia:'eastAsia',southeastAsia:'southAsia',russia:'europe',oceania:'americas'};
+  if(wg&&S.panoData?.year===yr){
+    const wgKey=wgMap[rid];txt=wg[wgKey]||'';
+  }
+  side.innerHTML='<div class="mp-side-nm">'+nm+'</div>'
+    +'<div class="mp-side-era">'+yStr(yr)+' · '+getEra(yr).nm+'</div>'
+    +(txt?'<div class="mp-side-txt">'+txt+'</div>'
+      :'<div class="mp-side-txt" style="color:var(--t4);font-style:italic">'+RNOTES[rid]+'</div>')
+    +'<div class="mp-side-acts">'
+    +'<button class="btn btng btnsm" onclick="mpDeepDive(\''+rid+'\','+yr+')" style="width:100%">AI 深度解读 →</button>'
+    +'<button class="btn btno btnsm" onclick="setY('+yr+');showV(\'p\');loadPano('+yr+')" style="width:100%">查看年代全景</button>'
+    +'</div>';
+  // Fetch fresh region data if no cached text
+  if(!txt&&S.apiKey){
+    side.querySelector('.mp-side-txt').textContent='正在加载...';
+    try{
+      const ck='mpg_'+rid+'_'+yr;
+      const d=S.cache[ck]||(S.cache[ck]=await callDS(
+        '你是历史学家，以JSON格式回复，内容简洁准确，使用中文。',
+        '为'+yStr(yr)+'时期的'+nm+'地区提供简短历史概况。JSON格式：{"summary":"120字以内的历史概况，提及主要政权/文明/人物","status":"一句话总结当时状态（约20字）","keyFact":"一个有趣的历史细节"}',
+        true,1024
+      ));
+      side.querySelector('.mp-side-txt').innerHTML=(d.summary||'暂无数据')+(d.keyFact?'<br><br><span style="color:var(--gold);font-size:11.5px">📌 '+d.keyFact+'</span>':'');
+    }catch(e){side.querySelector('.mp-side-txt').textContent=RNOTES[rid]}
+  }
+}
+
+function mpDeepDive(rid,yr){
+  const nm=RNAMES[rid]||rid;
+  showV('ad');
+  askAd('详细介绍'+yStr(yr)+'时期'+nm+'的历史状况：主要政权/文明、重要事件、代表人物，以及该地区在全球历史格局中的地位与影响。');
+}
+
+// ━━━ INIT ━━━
+document.getElementById('sbdot').style.animation='glw 2s ease infinite';
+if(!S.apiKey)setTimeout(openApi,1200);
+</script>
+</body>
+</html>
