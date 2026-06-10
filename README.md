@@ -11,7 +11,7 @@
 [![DeepSeek](https://img.shields.io/badge/Powered%20by-DeepSeek%20API-blue)](https://platform.deepseek.com)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[**立即使用 →**](https://zonglan.gzl406633204.workers.dev/) &nbsp;·&nbsp; [报告问题](https://github.com/nathanielguo/zonglian/issues) &nbsp;·&nbsp; [提交建议](https://github.com/yourname/zonglian/issues)
+[**立即使用 →**](https://zonglan.gzl406633204.workers.dev/) &nbsp;·&nbsp; [报告问题](https://github.com/nathanielguo/zonglian/issues) &nbsp;·&nbsp; [提交建议](https://github.com/nathanielguo/zonglian/issues)
 
 </div>
 
